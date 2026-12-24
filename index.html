@@ -578,30 +578,83 @@
         padding: clamp(17px, 1.55vw, 27px);
         box-shadow: var(--shadow);
       }
+      /* KPI periods, comparisons and detail view */
+      .period-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        margin: -2px 0 16px;
+      }
+      .range-buttons {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 3px;
+        background: var(--bar);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .range-buttons button {
+        padding: 6px 13px;
+        color: var(--text);
+        font-size: 0.8125rem;
+        line-height: 1.4;
+        font-weight: 570;
+        border-radius: 7px;
+        white-space: nowrap;
+      }
+      .range-buttons button:hover {
+        background: color-mix(in srgb, var(--paper) 64%, transparent);
+        color: var(--primary);
+      }
+      .range-buttons button[aria-pressed="true"] {
+        color: var(--primary);
+        background: var(--paper);
+        box-shadow: 0 1px 4px #0b254417;
+      }
+      #comparison {
+        font-size: 0.85rem;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      #comparison strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+      #comparison .icon {
+        height: 16px;
+        width: 16px;
+      }
       .kpi {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        text-align: left;
+        gap: 0;
         position: relative;
-        padding: clamp(15px, 1.3vw, 23px);
+        isolation: isolate;
+        overflow: hidden;
+        container-type: inline-size;
+        padding: clamp(15px, 1.25vw, 23px);
         transition:
           box-shadow 0.23s,
-          transform 0.23s,
-          border-color 0.23s;
-        overflow: hidden;
-        isolation: isolate;
-      }
-      @media (hover: hover) {
-        .kpi:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 8px 22px #0d244010;
-          border-color: color-mix(in srgb, var(--tint) 35%, var(--line));
-        }
+          transform 0.23s var(--ease),
+          border-color 0.23s,
+          background-color 0.2s;
       }
       .kpi .l {
         display: flex;
-        min-height: 34px;
         align-items: center;
-        gap: 10px;
+        gap: 9px;
         font-size: 0.89rem;
-        font-weight: 570;
+        line-height: 1.3;
+        font-weight: 580;
         letter-spacing: -0.01em;
         color: var(--text);
       }
@@ -614,58 +667,333 @@
         border-radius: 10px;
         color: var(--tint);
         background: color-mix(in srgb, var(--tint) 11%, var(--paper));
+        transition:
+          transform 0.25s var(--ease),
+          background 0.22s;
       }
       .tile-icon .icon {
         width: 19px;
         height: 19px;
         stroke-width: 1.9;
       }
+      .open-mark {
+        display: grid;
+        place-items: center;
+        margin-left: auto;
+        flex: none;
+        opacity: 0.5;
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+      }
+      .open-mark .icon {
+        width: 14px;
+        height: 14px;
+        color: var(--muted);
+      }
+      .kpi-core {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        min-height: 36px;
+        margin: 12px 0 2px;
+      }
       .kpi .v {
-        font-size: clamp(1.55rem, 1.9vw, 2rem);
+        font-size: clamp(1.55rem, 2vw, 2.14rem);
         font-variant-numeric: tabular-nums;
-        line-height: 1.22;
-        letter-spacing: -0.038em;
-        font-weight: 720;
-        margin: 12px 0 4px;
+        white-space: nowrap;
+        line-height: 1.2;
+        letter-spacing: -0.045em;
+        font-weight: 710;
       }
       .kpi .d {
         font-size: 0.8125rem;
+        line-height: 1.4;
         color: var(--muted);
         font-weight: 450;
+        margin-bottom: 12px;
       }
       .spark {
-        width: 31%;
-        max-width: 116px;
-        height: 38px;
-        position: absolute;
-        right: 7%;
-        bottom: 19px;
+        width: 37%;
+        min-width: 0;
+        max-width: 125px;
+        height: 35px;
         color: var(--tint);
-        z-index: -1;
+        overflow: visible;
+        transition: transform 0.24s var(--ease);
+        transform-origin: center;
       }
-      .kpi {
-        container-type: inline-size;
+      .variation {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px 9px;
+        margin-top: auto;
+        padding-top: 11px;
+        border-top: 1px solid var(--line);
+        font-size: 0.8125rem;
+        font-variant-numeric: tabular-nums;
       }
-      @container (max-width:230px) {
-        .spark {
-          width: 27%;
-          height: 30px;
-          bottom: 36px;
+      .previous {
+        color: var(--muted);
+        white-space: nowrap;
+        font-size: 0.8125rem;
+      }
+      .delta {
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        color: var(--badge);
+        background: color-mix(in srgb, var(--badge) 9%, var(--paper));
+        padding: 4px 7px;
+        line-height: 1.25;
+        font-weight: 640;
+        white-space: nowrap;
+        font-size: 0.78rem;
+        letter-spacing: -0.01em;
+      }
+      .delta.good {
+        --badge: #04775e;
+      }
+      .delta.bad {
+        --badge: #bd3854;
+      }
+      .delta.flat {
+        --badge: var(--text);
+      }
+      html[data-theme="dark"] .delta.good {
+        --badge: #55dec1;
+      }
+      html[data-theme="dark"] .delta.bad {
+        --badge: #ff99ab;
+      }
+      .delta-sign {
+        width: 15px;
+        height: 15px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+        stroke-width: 1.8;
+      }
+      .delta-sign.down {
+        transform: scaleY(-1);
+      }
+      .kpi:focus-visible {
+        border-color: var(--tint);
+      }
+      @media (hover: hover) {
+        .kpi:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 8px 24px color-mix(in srgb, var(--tint) 11%, transparent);
+          border-color: color-mix(in srgb, var(--tint) 52%, var(--line));
+        }
+        .kpi:hover .tile-icon {
+          transform: scale(1.07);
+          background: color-mix(in srgb, var(--tint) 16%, var(--paper));
+        }
+        .kpi:hover .open-mark {
+          opacity: 1;
+          transform: scale(1.12);
+        }
+        .kpi:hover .open-mark .icon {
+          color: var(--tint);
+        }
+        .kpi:hover .spark {
+          transform: scaleY(1.12);
         }
       }
-      @container (max-width:172px) {
+      .kpi:active:not(:disabled) {
+        transform: scale(0.99);
+      }
+      #results.enter .spark-line {
+        stroke-dasharray: 1 1;
+        animation: draw 0.65s var(--ease) 0.14s backwards;
+      }
+      #metricTitle {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+      #metricDetail {
+        font-size: 0.88rem;
+        line-height: 1.5;
+      }
+      #metricDetail .reading {
+        margin-bottom: 20px;
+      }
+      .read-head {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 12px;
+        margin-bottom: 9px;
+      }
+      .read-head h3 {
+        margin: 0 0 2px;
+        font-size: 0.925rem;
+      }
+      .read-head span,
+      .reading small {
+        font-size: 0.8125rem;
+        color: var(--muted);
+      }
+      .read-head b {
+        font-size: 1.35rem;
+        color: var(--ink);
+        letter-spacing: -0.035em;
+        font-variant-numeric: tabular-nums;
+      }
+      .reading .track i {
+        background: var(--tint);
+        animation: grow 0.45s var(--ease);
+      }
+      .reading:nth-child(2) .track i {
+        background: var(--muted);
+      }
+      .reading small {
+        display: block;
+        margin-top: 5px;
+      }
+      .delta-detail {
+        display: flex;
+        align-items: baseline;
+        gap: 11px;
+        line-height: 1.5;
+        margin-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 16px;
+      }
+      .delta-detail .delta {
+        align-self: flex-start;
+      }
+      @container (max-width:210px) {
+        .kpi .l {
+          font-size: 0.835rem;
+          gap: 7px;
+        }
+        .kpi .tile-icon {
+          width: 30px;
+          height: 30px;
+        }
+        .kpi .v {
+          font-size: 1.52rem;
+        }
+        .variation {
+          gap: 5px 7px;
+        }
         .spark {
+          height: 30px;
+          width: 33%;
+        }
+      }
+      @container (max-width:181px) {
+        .kpi .open-mark {
           display: none;
         }
         .kpi .l {
-          gap: 7px;
           font-size: 0.82rem;
         }
-        .tile-icon {
-          width: 29px;
-          height: 29px;
+        .kpi .tile-icon {
+          width: 28px;
+          height: 28px;
+        }
+        .kpi .v {
+          font-size: 1.38rem;
+        }
+        .delta,
+        .previous {
+          font-size: 0.75rem;
+        }
+        .delta {
+          padding: 4px 5px;
+        }
+        .variation {
+          gap: 5px;
+        }
+        .spark {
+          width: 29%;
+          height: 26px;
         }
       }
+      @container (max-width:155px) {
+        .kpi .l {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .kpi .open-mark {
+          display: flex;
+          position: absolute;
+          right: 14px;
+          top: 19px;
+        }
+        .kpi-core {
+          margin: 5px 0 2px;
+          min-height: 28px;
+        }
+        .kpi .v {
+          font-size: 1.32rem;
+        }
+        .kpi .d {
+          font-size: 0.76rem;
+          margin-bottom: 9px;
+        }
+        .variation {
+          padding-top: 9px;
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 4px;
+        }
+        .spark {
+          position: absolute;
+          top: 17px;
+          right: 15px;
+          width: 46%;
+          height: 23px;
+        }
+        .kpi:has(.spark) .open-mark {
+          display: none;
+        }
+      }
+      @media (max-width: 700px) {
+        .period-strip {
+          margin-top: 0;
+          gap: 11px;
+          margin-bottom: 13px;
+        }
+        .range-buttons {
+          width: 100%;
+        }
+        .range-buttons button {
+          flex: auto;
+          padding: 7px 4px;
+          font-size: 0.78rem;
+        }
+        #comparison {
+          font-size: 0.79rem;
+          gap: 5px;
+        }
+        #metricTitle {
+          font-size: 1.03rem;
+        }
+        .delta-detail {
+          flex-wrap: wrap;
+        }
+      }
+      @media (max-width: 365px) {
+        .range-buttons button {
+          font-size: 0.75rem;
+          padding-inline: 2px;
+        }
+        .kpi .v {
+          font-size: 1.2rem;
+        }
+      }
+
       h2 {
         font-size: 1.0625rem;
         line-height: 1.4;
@@ -1199,31 +1527,7 @@
           display: none;
         }
       }
-      @container (max-width:159px) {
-        .kpi .l {
-          align-items: flex-start;
-          flex-direction: column;
-          gap: 7px;
-        }
-        .kpi .v {
-          margin-top: 6px;
-        }
-      }
       @media (max-width: 470px) {
-        .kpi .l {
-          align-items: flex-start;
-          flex-direction: column;
-          gap: 8px;
-        }
-        .kpi .v {
-          margin-top: 5px;
-        }
-        .spark {
-          display: none;
-        }
-        .kpi .d {
-          min-height: 1.1em;
-        }
         .chart-head {
           gap: 7px;
         }
@@ -1592,7 +1896,7 @@
               <div class="tools">
                 <button id="period" aria-expanded="false" aria-controls="f1">
                   <svg class="icon" aria-hidden="true"><use href="#ico-calendar" /></svg
-                  ><span id="dateText">1 Jan – 16 Dec 2026</span
+                  ><span id="dateText">17 Nov – 16 Dec 2026</span
                   ><svg class="icon" aria-hidden="true"><use href="#ico-down" /></svg>
                 </button>
                 <button id="filterToggle" aria-expanded="false" aria-controls="f1">
@@ -1606,6 +1910,15 @@
             <section class="filters card" id="f1" aria-label="Filters" hidden></section>
             <div id="selections" aria-label="Applied filters" hidden></div>
             <p id="notice" class="notice" role="status" hidden></p>
+            <section class="period-strip" aria-label="Reporting period">
+              <div class="range-buttons" role="group" aria-label="Choose a reporting period">
+                <button type="button" data-range="week">7 days</button>
+                <button type="button" data-range="month">30 days</button>
+                <button type="button" data-range="mtd">Month to date</button>
+                <button type="button" data-range="all">All dates</button>
+              </div>
+              <div id="comparison" role="status" aria-live="polite"></div>
+            </section>
             <div id="results">
               <section id="k1" class="kpis" aria-label="Key metrics"></section>
               <div class="grid primary">
@@ -1620,7 +1933,7 @@
                       viewBox="0 0 600 212"
                       width="100%"
                       role="img"
-                      aria-label="Monthly order value and net sales in rupees, 2026"
+                      aria-label="Order value and net sales in rupees, 2026"
                     ></svg>
                   </div>
                 </section>
@@ -1685,6 +1998,15 @@
         </main>
       </div>
     </div>
+    <dialog id="metricDialog" aria-labelledby="metricTitle">
+      <div class="dialog-head">
+        <h2 id="metricTitle">Metric details</h2>
+        <button class="icon-button" aria-label="Close metric" data-dismiss>
+          <svg class="icon" aria-hidden="true"><use href="#ico-close" /></svg>
+        </button>
+      </div>
+      <div class="dialog-body" id="metricDetail"></div>
+    </dialog>
     <dialog id="guide" aria-labelledby="guideTitle">
       <div class="dialog-head">
         <h2 id="guideTitle">Dashboard guide</h2>
@@ -1699,8 +2021,9 @@
         </p>
         <h3>Reading the figures</h3>
         <p>
-          Mini charts follow the months from January to December. December only includes orders through 16
-          December.
+          Select a card for exact totals. Comparisons use the same filters over the immediately preceding
+          period of equal length. The date shortcuts end on the final demo day, 16 December 2026. All dates
+          shows the complete demo without a previous period.
         </p>
         <p>
           Gross revenue uses the maximum retail price (MRP). Order value uses the selling price. Net sales
@@ -1709,6 +2032,16 @@
         <p>
           Net payout is an estimate after sample marketplace commissions and a fixed fee per unit. It is not
           a settlement figure.
+        </p>
+        <h3>Reading changes</h3>
+        <p>
+          Green means improvement. For returns and SLA breaches, a decrease is favourable. SLA differences
+          use percentage points (pp). From zero means the earlier count or value was zero, so a growth
+          percentage cannot be calculated.
+        </p>
+        <p>
+          Trend lines use daily figures for up to 62 days, then monthly figures. A month can include only
+          part of its days. Breach rates have gaps when no orders shipped.
         </p>
         <h3>Warehouse SLA breaches</h3>
         <p>
@@ -1860,6 +2193,11 @@
           control.oninput = control.onchange = () => {
             if (state[key] !== control.value) {
               state[key] = control.value;
+              // Choosing a month replaces the date shortcut. Day inputs can then narrow it.
+              if (key === "month" && control.value) {
+                for (const name of ["from", "to"])
+                  state[name] = box.querySelector('input[name="' + name + '"]').value = "";
+              }
               redraw();
             }
           };
@@ -1927,7 +2265,7 @@
           .map(([n, val]) => ({ n, val }))
           .sort((a, b) => b.val - a.val);
       }
-      // Visual styling only. The order source, business rules and department masks stay shared.
+      // All views use the same order source, business rules and department filters.
       const channelNames = {
         NYKAA_FASHION: "Nykaa Fashion",
         MYNTRAPPMP: "Myntra",
@@ -1976,58 +2314,21 @@
         ["alert", "red"],
         ["wallet", "green"],
       ];
-      function sparkline(series, i) {
-        const high = Math.max(1, ...series);
-        const points = series.map((value, j) => [
-          +((j * 96) / 11).toFixed(1),
-          +(32 - (value * 29) / high).toFixed(1),
-        ]);
-        const d = "M" + points.map((p) => p.join(",")).join(" L");
-        return `<svg class="spark" viewBox="0 0 96 36" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="tone${i}" x2="0" y2="1">
-    <stop stop-color="currentColor" stop-opacity=".23"/><stop offset="1" stop-color="currentColor" stop-opacity=".01"/>
-    </linearGradient></defs>
-    <path d="${d}V36H0Z" fill="url(#tone${i})"/>
-    <path d="${d}" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" vector-effect="non-scaling-stroke" fill="none"/>
-  </svg>`;
-      }
-      function monthlySeries(rows) {
-        const values = accents.map(() => Array(12).fill(0));
-        for (const row of rows) {
-          const m = row.date.getMonth();
-          values[0][m] += row.mv;
-          values[1][m]++;
-          if (row.ship) {
-            values[2][m]++;
-            if (row.hrs > 24) values[6][m]++;
-          }
-          if (row.st === "Customer return") values[3][m]++;
-          if (row.st === "Courier return") values[4][m]++;
-          if (row.st === "Delivered") values[5][m]++;
-          values[7][m] += row.pay;
-        }
-        values[6] = values[6].map((n, m) => (values[2][m] ? (n * 100) / values[2][m] : 0));
-        return values;
-      }
-      function metricCard(k, i, series) {
-        const [glyph, tone] = accents[i];
-        const spark = series[i].filter(Boolean).length > 1 ? sparkline(series[i], i) : "";
-        return `<article class="card kpi" style="--tint:var(--${tone});--i:${i}">
-    <div class="l"><span class="tile-icon">${icon(glyph)}</span>${k[0]}</div>
-    <div class="v">${k[1]}</div><div class="d">${k[2]}</div>${spark}</article>`;
-      }
       let monthlyChart;
-      function salesChart(orderValues, netValues) {
+      function salesChart(orderValues, netValues, labels) {
         const svg = $("trend"),
           narrow = svg.parentElement.clientWidth < 500;
-        monthlyChart = { orderValues, netValues, narrow };
+        monthlyChart = { orderValues, netValues, narrow, labels };
+        svg.setAttribute("aria-label", "Order value and net sales in rupees, " + snapshot.range.label);
         const width = narrow ? 360 : 600,
           height = narrow ? 195 : 212;
         const base = height - 30;
-        const ceiling = Math.max(...orderValues);
+        const ceiling = Math.max(0, ...orderValues);
         const tick = Math.max(1, Math.pow(10, Math.floor(Math.log10(Math.max(1, ceiling / 4)))));
         const step = Math.ceil(ceiling / (4 * tick)) * tick || 1;
-        const x = (i) => +(58 + i * ((width - 75) / 11)).toFixed(2);
+        const last = labels.length - 1;
+        const gap = (width - 90) / Math.max(1, last);
+        const x = (i) => (last === 0 ? (width + 20) / 2 : +(58 + i * gap).toFixed(2));
         const y = (value) => +(base - ((base - 13) * value) / (4 * step)).toFixed(2);
         svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
         const axis = (val) =>
@@ -2045,14 +2346,16 @@
         }
         for (let i = 0; i <= 4; i++) {
           const yy = y(i * step);
-          chart += `<line x1="58" x2="${width - 17}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-dasharray="${i ? "4 4" : "none"}"/>
+          chart += `<line x1="58" x2="${width - 32}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-dasharray="${i ? "4 4" : "none"}"/>
       <text x="49" y="${yy + 4}" text-anchor="end" font-size="12" fill="var(--muted)">${axis(i * step)}</text>`;
         }
-        chart += months
+        const ticks = Math.max(1, Math.min(last, narrow ? 4 : 8));
+        const shown = new Set(Array.from({ length: ticks + 1 }, (_, i) => Math.round((last * i) / ticks)));
+        chart += labels
           .map((m, i) =>
-            narrow && i % 2 === 1 && i !== 11
-              ? ""
-              : `<text x="${x(i)}" y="${height - 6}" text-anchor="middle" font-size="12" fill="var(--muted)">${m}</text>`,
+            shown.has(i)
+              ? `<text x="${x(i)}" y="${height - 6}" text-anchor="middle" font-size="12" fill="var(--muted)">${m}</text>`
+              : "",
           )
           .join("");
         function line(arr, colour, fill) {
@@ -2063,16 +2366,16 @@
             arr
               .map(
                 (v, i) =>
-                  `<circle cx="${x(i)}" cy="${y(v)}" r="3.2" fill="var(--paper)" stroke="${colour}" stroke-width="1.9"/>`,
+                  `<circle cx="${x(i)}" cy="${y(v)}" r="${last > 42 ? 0 : last > 17 ? 1.9 : 3.2}" fill="var(--paper)" stroke="${colour}" stroke-width="1.9"/>`,
               )
               .join("")
           );
         }
         chart += line(orderValues, "var(--accent)", true) + line(netValues, "var(--mint)", false);
-        chart += months
+        chart += labels
           .map(
             (m, i) =>
-              `<rect x="${x(i) - (x(1) - x(0)) / 2}" width="${x(1) - x(0)}" y="0" height="${base + 5}" fill="transparent"><title>${m} 2026 · Order value ${fmt(orderValues[i])} · Net sales ${fmt(netValues[i])}</title></rect>`,
+              `<rect x="${x(i) - Math.min(gap, 48) / 2}" width="${Math.min(gap, 48)}" y="0" height="${base + 5}" fill="transparent"><title>${m} 2026 · Order value ${fmt(orderValues[i])} · Net sales ${fmt(netValues[i])}</title></rect>`,
           )
           .join("");
         svg.innerHTML = chart;
@@ -2095,17 +2398,360 @@
         filters,
         renderSales,
       );
-      function renderSales() {
-        const a = orders.filter(
-          (o) =>
-            (!filters.from || iso(o.date) >= filters.from) &&
-            (!filters.to || iso(o.date) <= filters.to) &&
-            (!filters.month || months[o.date.getMonth()] + " 26" === filters.month) &&
-            (!filters.brand || o.s.brand === filters.brand) &&
-            (!filters.cat || o.s.cat === filters.cat) &&
-            (!filters.m || o.m === filters.m) &&
-            (!filters.wh || o.wh === filters.wh),
+      // KPI windows use calendar days. Each order belongs to its local order date;
+      // UTC day numbers keep date arithmetic independent of clock changes.
+      const dayNumber = (isoDate) => Date.parse(isoDate + "T00:00:00Z") / DAY;
+      const dayISO = (n) => new Date(n * DAY).toISOString().slice(0, 10);
+      const shortDay = (n) => {
+        const d = new Date(n * DAY);
+        return d.getUTCDate() + " " + months[d.getUTCMonth()];
+      };
+      function rangeTitle(start, end) {
+        const from = shortDay(start),
+          to = shortDay(end);
+        return (start === end ? to : from + " – " + to) + " " + dayISO(end).slice(0, 4);
+      }
+      const orderDay = new Map(orders.map((o) => [o, dayNumber(iso(o.date))]));
+      const limits = document.querySelector('#f1 input[name="from"]');
+      const firstDay = dayNumber(limits.min),
+        lastDay = dayNumber(limits.max);
+      const quickRanges = {
+        week: [lastDay - 6, lastDay],
+        month: [lastDay - 29, lastDay],
+        mtd: [dayNumber(limits.max.slice(0, 8) + "01"), lastDay],
+        all: [firstDay, lastDay],
+      };
+      function selection() {
+        let start = filters.from ? dayNumber(filters.from) : firstDay;
+        let end = filters.to ? dayNumber(filters.to) : lastDay;
+        const monthIndex = months.findIndex((m) => m + " 26" === filters.month);
+        if (monthIndex >= 0) {
+          const year = T0.getFullYear();
+          start = Math.max(start, Date.UTC(year, monthIndex, 1) / DAY);
+          end = Math.min(end, Date.UTC(year, monthIndex + 1, 0) / DAY, lastDay);
+        }
+        const days = end - start + 1;
+        const valid = days > 0 && start >= firstDay && end <= lastDay;
+        const priorStart = start - days,
+          priorEnd = start - 1;
+        const covered = valid && priorStart >= firstDay;
+        const rangeKey = Object.keys(quickRanges).find(
+          (key) => quickRanges[key][0] === start && quickRanges[key][1] === end,
         );
+        return {
+          start,
+          end,
+          days,
+          priorStart,
+          priorEnd,
+          covered,
+          valid,
+          rangeKey,
+          label: valid ? rangeTitle(start, end) : "Check dates",
+          previous: covered ? rangeTitle(priorStart, priorEnd) : "Unavailable",
+        };
+      }
+      function chooseRange(key, draw = true) {
+        const [start, end] = quickRanges[key];
+        const values = {
+          from: key === "all" ? "" : dayISO(start),
+          to: key === "all" ? "" : dayISO(end),
+          month: "",
+        };
+        for (const field of fields) {
+          if (Object.hasOwn(values, field.name)) filters[field.name] = field.value = values[field.name];
+        }
+        if (draw) {
+          filterMode("");
+          renderSales();
+        }
+      }
+      function periodRows(range) {
+        const now = [],
+          before = [];
+        if (range.valid)
+          for (const order of orders) {
+            if (
+              (filters.m && order.m !== filters.m) ||
+              (filters.wh && order.wh !== filters.wh) ||
+              (filters.brand && order.s.brand !== filters.brand) ||
+              (filters.cat && order.s.cat !== filters.cat)
+            )
+              continue;
+            const day = orderDay.get(order);
+            if (day >= range.start && day <= range.end) now.push(order);
+            else if (range.covered && day >= range.priorStart && day <= range.priorEnd) before.push(order);
+          }
+        return { now, before };
+      }
+      const metrics = [
+        [
+          "Gross revenue",
+          "The total order value at MRP, including orders that were later cancelled or returned.",
+        ],
+        ["Orders received", "All orders placed in the period, including cancellations and returns."],
+        ["Orders shipped", "Orders that left the warehouse, counted by the date the order was placed."],
+        ["Customer returns", "Orders marked as customer returns. A decrease means fewer returned orders."],
+        ["Courier returns", "Orders marked as courier returns. A decrease means fewer returned orders."],
+        [
+          "Net sales orders",
+          "Delivered orders only. The sales value below the count uses the selling price.",
+        ],
+        [
+          "SLA breach",
+          "The share of shipped orders dispatched more than 24 hours after receipt. The change is measured in percentage points using unrounded rates.",
+        ],
+        [
+          "Net payout",
+          "Estimated proceeds from delivered orders after sample commission and a fixed fee per unit. This is not a settlement amount.",
+        ],
+      ];
+      function totals(rows) {
+        const values = metrics.map(() => 0);
+        for (const r of rows) {
+          values[0] += r.mv;
+          values[1]++;
+          if (r.ship) {
+            values[2]++;
+            if (r.hrs > 24) values[6]++;
+          }
+          if (r.st === "Customer return") values[3]++;
+          if (r.st === "Courier return") values[4]++;
+          if (r.st === "Delivered") values[5]++;
+          values[7] += r.pay;
+        }
+        const late = values[6];
+        values[6] = values[2] ? (100 * late) / values[2] : null;
+        return { values, late };
+      }
+      // Show daily values for shorter selections and monthly totals for longer periods.
+      function buckets(range, rows) {
+        const daily = range.days <= 62;
+        const monthAt = (n) => new Date(n * DAY).getUTCMonth();
+        const first = monthAt(range.start);
+        const count = !range.valid ? 0 : daily ? range.days : monthAt(range.end) - first + 1;
+        const groups = Array.from({ length: count }, () => []);
+        rows.forEach((o) =>
+          groups[daily ? orderDay.get(o) - range.start : o.date.getMonth() - first].push(o),
+        );
+        return {
+          labels: groups.map((_, i) => (daily ? shortDay(range.start + i) : months[first + i])),
+          numbers: groups.map((group) => totals(group).values),
+          orderValues: groups.map((group) => sum(group, (r) => r.v)),
+          netValues: groups.map((group) => sum(group, (r) => (r.st === "Delivered" ? r.v : 0))),
+        };
+      }
+      const integer = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+      const moneyMetric = (i) => i === 0 || i === 7;
+      function metricText(value, i, exact = false) {
+        if (value === null) return "—";
+        if (moneyMetric(i)) return exact ? "₹" + integer.format(value) : fmt(value);
+        if (i === 6) return (exact ? value.toFixed(2) : value.toFixed(1)) + "%";
+        return integer.format(value);
+      }
+      function difference(i, value, old, range, hasOrders) {
+        if (!range.valid || !hasOrders) return { note: "No matching orders" };
+        if (!range.covered) return { note: "No prior period" };
+        if (value === null) return { note: "No shipments" };
+        if (old === null) return { note: "No prior shipments" };
+        if (old === 0 && i !== 6 && value !== 0) return { note: "From zero", base: true };
+        const delta = value - old;
+        const change = i === 6 ? delta : old ? (100 * delta) / old : 0;
+        const direction = Math.sign(change);
+        const better = [3, 4, 6].includes(i) ? direction < 0 : direction > 0;
+        const magnitude = Math.abs(change);
+        const amount =
+          (magnitude > 0 && magnitude < 0.1 ? "&lt;0.1" : magnitude.toFixed(1)) + (i === 6 ? " pp" : "%");
+        const label = direction === 0 ? "No change" : (direction > 0 ? "Up " : "Down ") + amount;
+        return {
+          direction,
+          amount,
+          label,
+          tone: direction === 0 ? "flat" : better ? "good" : "bad",
+          base: true,
+        };
+      }
+      function changePill(change) {
+        if (change.note) return `<span class="delta flat">${change.note}</span>`;
+        const arrow = change.direction
+          ? `<svg viewBox="0 0 16 16" aria-hidden="true" class="delta-sign ${change.direction < 0 ? "down" : ""}"><path d="M2 11l4.5-4.5L9 9l5-5M9.5 4H14v4.5"/></svg>`
+          : "";
+        return `<span class="delta ${change.tone}" aria-label="${change.label}">${arrow}${change.direction ? change.amount : "No change"}</span>`;
+      }
+      function sparkline(series, i) {
+        const valid = series.filter((n) => n !== null);
+        if (valid.length < 2 || !valid.some(Boolean)) return "";
+        const low = Math.min(...valid),
+          high = Math.max(...valid);
+        const span = high - low;
+        const groups = [];
+        let group = null;
+        series.forEach((value, j) => {
+          if (value === null) {
+            group = null;
+            return;
+          }
+          if (!group) {
+            group = [];
+            groups.push(group);
+          }
+          const x = 2 + (j * 96) / (series.length - 1),
+            y = span ? 30 - (26 * (value - low)) / span : 17;
+          group.push([x.toFixed(1), y.toFixed(1)]);
+        });
+        const lines = groups
+          .map((points) => {
+            const d = "M" + points.map((point) => point.join(",")).join(" L");
+            const [x, y] = points[points.length - 1];
+            return `<path d="${d} L${x},36 L${points[0][0]},36Z" fill="url(#tone${i})"/>
+      <path class="spark-line" pathLength="1" d="${d}" fill="none" stroke="currentColor" stroke-width="1.75" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${x}" cy="${y}" r="2" fill="currentColor"/>`;
+          })
+          .join("");
+        return `<svg class="spark" viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="tone${i}" x2="0" y2="1">
+      <stop stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity=".015"/>
+    </linearGradient></defs>${lines}</svg>`;
+      }
+      let snapshot;
+      function metricCard(i) {
+        const { range, now, before, series, descriptions } = snapshot;
+        const [glyph, tone] = accents[i];
+        const value = now.values[i],
+          old = before.values[i];
+        const change = difference(i, value, old, range, now.values[1] > 0);
+        const description = descriptions[i];
+        const compare = change.base ? `<span class="previous">vs ${metricText(old, i)}</span>` : "";
+        const spoken = change.note || change.label.replace(" pp", " percentage points");
+        return `<button type="button" class="card kpi" data-index="${i}" style="--tint:var(--${tone});--i:${i}"
+    aria-haspopup="dialog" aria-label="${metrics[i][0]}, ${metricText(value, i, true)}. ${description}. ${spoken}. View comparison">
+    <span class="l"><span class="tile-icon">${icon(glyph)}</span>${metrics[i][0]}<span class="open-mark">${icon("expand")}</span></span>
+    <span class="kpi-core"><span class="v">${metricText(value, i)}</span>${sparkline(
+      series.numbers.map((point) => point[i]),
+      i,
+    )}</span>
+    <span class="d">${description}</span>
+    <span class="variation">${changePill(change)}${compare}</span>
+  </button>`;
+      }
+      const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let countFrame = 0;
+      const counters = [];
+      function countMetrics() {
+        if (countFrame) cancelAnimationFrame(countFrame);
+        const live = [];
+        const canAnimate =
+          typeof requestAnimationFrame === "function" &&
+          !motionQuery.matches &&
+          !root.hasAttribute("data-reduce");
+        [...$("k1").children].forEach((el, i) => {
+          const end = snapshot.now.values[i];
+          const first = counters[i] === undefined;
+          const start = counters[i] ?? 0;
+          if (
+            !canAnimate ||
+            el.hidden ||
+            el.classList.contains("hide") ||
+            end === null ||
+            start === end ||
+            !snapshot.now.values[1]
+          ) {
+            counters[i] = end;
+            return;
+          }
+          const target = el.querySelector(".v");
+          // Keep the final currency unit fixed throughout the animation.
+          const format =
+            moneyMetric(i) && end >= 1e5
+              ? (n) => "₹" + (n / (end >= 1e7 ? 1e7 : 1e5)).toFixed(2) + (end >= 1e7 ? " Cr" : " L")
+              : (n) => metricText(n, i);
+          const initial = moneyMetric(i) && end < 1e5 && start >= 1e5 ? 0 : start;
+          target.textContent = format(initial);
+          live.push({
+            target,
+            i,
+            start: initial,
+            end,
+            format,
+            delay: first ? i * 22 : 0,
+            duration: first ? 850 : 480,
+          });
+        });
+        if (!live.length) {
+          countFrame = 0;
+          return;
+        }
+        const begin = performance.now();
+        function tick(time) {
+          let pending = false;
+          const stop = motionQuery.matches || root.hasAttribute("data-reduce");
+          for (const item of live) {
+            const { target, i, start, end, format, delay, duration } = item;
+            const t = stop ? 1 : Math.min(1, Math.max(0, (time - begin - delay) / duration));
+            const n = t === 1 ? end : start + (end - start) * (1 - (1 - t) ** 3);
+            counters[i] = n;
+            const text = t === 1 ? metricText(end, i) : format(n);
+            if (target.textContent !== text) target.textContent = text;
+            if (t < 1) pending = true;
+          }
+          countFrame = pending ? requestAnimationFrame(tick) : 0;
+        }
+        countFrame = requestAnimationFrame(tick);
+      }
+      function openMetric(i) {
+        const { now, before, range } = snapshot;
+        const value = now.values[i],
+          old = before.values[i];
+        const change = difference(i, value, old, range, now.values[1] > 0);
+        const scale = Math.max(value || 0, old || 0, 1);
+        const [glyph, tone] = accents[i];
+        const dialog = $("metricDialog");
+        dialog.style.setProperty("--tint", "var(--" + tone + ")");
+        $("metricTitle").innerHTML = `<span class="tile-icon">${icon(glyph)}</span>${metrics[i][0]}`;
+        function row(title, period, data, available) {
+          const n = available ? data.values[i] : null;
+          const late =
+            i === 6 && n !== null
+              ? `<small>${integer.format(data.late)} late out of ${integer.format(data.values[2])} shipped</small>`
+              : "";
+          return `<section class="reading"><div class="read-head"><div><h3>${title}</h3><span>${period}</span></div>
+      <b>${metricText(n, i, true)}</b></div>
+      <div class="track"><i style="width:${((n || 0) / scale) * 100}%"></i></div>${late}</section>`;
+        }
+        let message;
+        if (!now.values[1]) message = "No orders match the selected period and filters.";
+        else if (!range.covered)
+          message =
+            "The demo starts on 1 January 2026. There is no complete earlier period for these dates.";
+        else if (value === null || old === null)
+          message = "Both periods need shipments to compare breach rates.";
+        else if (value === old) message = "The two periods have the same value.";
+        else if (i === 6) message = "Change in percentage points (pp). A lower rate is better.";
+        else {
+          const diff = metricText(Math.abs(value - old), i, true);
+          message =
+            diff +
+            (moneyMetric(i) ? "" : Math.abs(value - old) === 1 ? " order" : " orders") +
+            (value > old ? " more" : " fewer") +
+            " than the previous period.";
+          if (moneyMetric(i) && value < old) message = diff + " less than the previous period.";
+          if (old === 0) message += " Percentage change is undefined from zero.";
+        }
+        $("metricDetail").innerHTML =
+          row("Selected period", range.label, now, range.valid) +
+          row("Previous period", range.previous, before, range.covered) +
+          `<div class="delta-detail">${changePill(change)}<span>${message}</span></div>
+    <p>${metrics[i][1]}</p>`;
+        dialog.showModal();
+      }
+      $("k1").addEventListener("click", (e) => {
+        const card = e.target.closest("button[data-index]");
+        if (card) openMetric(Number(card.dataset.index));
+      });
+
+      function renderSales() {
+        const range = selection();
+        const { now: a, before } = periodRows(range);
         const T = (f) => {
           const b = a.filter(f);
           return { n: b.length, v: sum(b, (o) => o.v), b };
@@ -2114,28 +2760,25 @@
           cr = T((o) => o.st === "Customer return"),
           xr = T((o) => o.st === "Courier return"),
           ns = T((o) => o.st === "Delivered");
-        const br = sh.n ? Math.round((sh.b.filter((o) => o.hrs > 24).length / sh.n) * 100) : null,
-          np = sum(a, (o) => o.pay);
-        const series = monthlySeries(a);
-        $("k1").innerHTML = [
-          ["Gross revenue", fmt(sum(a, (o) => o.mv)), "Order value at MRP"],
-          ["Orders received", a.length.toLocaleString("en-IN"), "Value " + fmt(sum(a, (o) => o.v))],
-          ["Orders shipped", sh.n.toLocaleString("en-IN"), "Value " + fmt(sh.v)],
-          ["Customer returns", cr.n.toLocaleString("en-IN"), "Value " + fmt(cr.v)],
-          ["Courier returns", xr.n.toLocaleString("en-IN"), "Value " + fmt(xr.v)],
-          ["Net sales orders", ns.n.toLocaleString("en-IN"), "Value " + fmt(ns.v)],
-          ["SLA breach", br === null ? "—" : br + "%", "Shipped after 24 hours"],
-          ["Net payout", fmt(np), "On delivered orders"],
-        ]
-          .map((k, i) => metricCard(k, i, series))
-          .join("");
-        const o = Array(12).fill(0),
-          f = Array(12).fill(0);
-        a.forEach((r) => {
-          o[r.date.getMonth()] += r.v;
-          if (r.st === "Delivered") f[r.date.getMonth()] += r.v;
-        });
-        salesChart(o, f);
+        const series = buckets(range, a);
+        snapshot = {
+          range,
+          now: totals(a),
+          before: totals(before),
+          series,
+          descriptions: [
+            "Order value at MRP",
+            "Value " + fmt(sum(a, (r) => r.v)),
+            "Value " + fmt(sh.v),
+            "Value " + fmt(cr.v),
+            "Value " + fmt(xr.v),
+            "Value " + fmt(ns.v),
+            "Shipped after 24 hours",
+            "On delivered orders",
+          ],
+        };
+        $("k1").innerHTML = metrics.map((_, i) => metricCard(i)).join("");
+        salesChart(series.orderValues, series.netValues, series.labels);
         const sl = warehouses.map((w) => {
           const b = sh.b.filter((o) => o.wh === w),
             k = b.filter((o) => o.hrs > 24).length;
@@ -2252,6 +2895,7 @@
           .querySelectorAll("#p1 [data-b]")
           .forEach((e) => e.classList.toggle("hide", !!v && !v[1].includes(e.dataset.b)));
         arrange(a.length);
+        countMetrics();
       }
 
       // Sidebar views share one set of filters and only expose existing department panels.
@@ -2411,19 +3055,24 @@
         }
       });
       function captions(count) {
-        const active = fields.filter((field) => field.value);
+        const range = snapshot.range;
+        const active = fields.filter(
+          (field) =>
+            field.value && (!range.rangeKey || filters.month || !["from", "to"].includes(field.name)),
+        );
         $("filterCount").hidden = !active.length;
         $("filterCount").textContent = active.length;
         $("marketCaption").textContent = channelNames[filters.m] || marketplaces.length + " marketplaces";
         $("warehouseCaption").textContent = filters.wh || warehouses.length + " warehouses";
-        const readDate = (isoString) => ds(new Date(isoString + "T00:00:00")).replace(" 2026", "");
-        $("dateText").textContent =
-          filters.month && !filters.from && !filters.to
-            ? filters.month.slice(0, 3) + " 2026"
-            : readDate(filters.from || "2026-01-01") +
-              " – " +
-              readDate(filters.to || "2026-12-16") +
-              " 2026";
+        $("dateText").textContent = range.label;
+        document
+          .querySelectorAll("[data-range]")
+          .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.range === range.rangeKey)));
+        $("comparison").innerHTML = range.covered
+          ? icon("calendar") + "Compared with <strong>" + range.previous + "</strong>"
+          : range.valid
+            ? "No complete previous period in the demo"
+            : "Check your date filters";
         const list = $("selections");
         list.hidden = !active.length;
         list.replaceChildren();
@@ -2449,12 +3098,12 @@
           chip(label + " · " + val, [field.name]);
         });
         if (active.length > 1) chip("Clear all", Object.keys(filters));
-        const invalid = filters.from && filters.to && filters.from > filters.to;
+        const invalid = !range.valid;
         $("notice").hidden = count !== 0;
         $("notice").textContent = count
           ? ""
           : invalid
-            ? "Choose a start date on or before the end date."
+            ? "Choose dates within the demo period and check that they overlap the selected month."
             : "No orders match these filters. Try a different period or clear a filter.";
       }
       function changeView(key) {
@@ -2519,7 +3168,7 @@
         new ResizeObserver(([entry]) => {
           const width = entry.contentRect.width;
           if (width && monthlyChart && monthlyChart.narrow !== width < 500)
-            salesChart(monthlyChart.orderValues, monthlyChart.netValues);
+            salesChart(monthlyChart.orderValues, monthlyChart.netValues, monthlyChart.labels);
         }).observe($("trend").parentElement);
       }
       fields
@@ -2528,6 +3177,10 @@
         .forEach((o) => {
           if (channelNames[o.value]) o.textContent = channelNames[o.value];
         });
+      document
+        .querySelectorAll("[data-range]")
+        .forEach((b) => (b.onclick = () => chooseRange(b.dataset.range)));
+      chooseRange("month", false);
       renderSales();
       animateView();
       // Catalogue fields in order: style ID, category, brand, MRP and selling price.
