@@ -10,334 +10,1737 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <style>
       :root {
-        --bg: #f3f1ec;
-        --card: #fff;
-        --ink: #16243a;
-        --mute: #66707f;
-        --line: #e0ddd5;
-        --acc: #0e7c86;
-        --acc2: #e08a2b;
-        --soft: #e6f2f3;
-        --bad: #b5432f;
-        box-sizing: border-box;
-        padding-top: env(safe-area-inset-top, 0px);
-        padding-bottom: env(safe-area-inset-bottom, 0px);
         color-scheme: light;
+        font-family:
+          Inter,
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          Arial,
+          sans-serif;
+        --bg: #f4f7fb;
+        --paper: #fff;
+        --ink: #13223c;
+        --text: #435471;
+        --muted: #62718a;
+        --line: #e1e7ef;
+        --subtle: #f6f8fc;
+        --soft: #edf3ff;
+        --primary: #244ed4;
+        --accent: #3369eb;
+        --mint: #088f80;
+        --blue: #336beb;
+        --green: #058c78;
+        --purple: #7952d6;
+        --orange: #ce6b22;
+        --red: #d94464;
+        --sky: #1383b7;
+        --accentFill: #2a59dd;
+        --rail: #0e1c35;
+        --railText: #bfcee3;
+        --bar: #e9eff6;
+        --chip: #fff7e7;
+        --chipText: #89500b;
+        --shadow: 0 2px 5px rgba(27, 43, 74, 0.035);
+        --gutter: clamp(18px, 2.3vw, 44px);
+        --gap: clamp(14px, 1.24vw, 24px);
+        --railWidth: 232px;
+        --top: 68px;
+        --ease: cubic-bezier(0.2, 0.72, 0.27, 1);
       }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-          --bg: #0f1622;
-          --card: #182233;
-          --ink: #e8edf5;
-          --mute: #98a3b5;
-          --line: #2a374c;
-          --acc: #3fb6c1;
-          --acc2: #f0a24a;
-          --soft: #17323a;
-          --bad: #e5806c;
-          color-scheme: dark;
-        }
-      }
-      :root[data-theme="dark"] {
-        --bg: #0f1622;
-        --card: #182233;
-        --ink: #e8edf5;
-        --mute: #98a3b5;
-        --line: #2a374c;
-        --acc: #3fb6c1;
-        --acc2: #f0a24a;
-        --soft: #17323a;
-        --bad: #e5806c;
+      html[data-theme="dark"] {
         color-scheme: dark;
-      }
-      html {
-        scroll-padding-top: env(safe-area-inset-top, 0px);
+        --bg: #0e1727;
+        --paper: #162339;
+        --ink: #f2f6ff;
+        --text: #d1daea;
+        --muted: #a0b2c9;
+        --line: #2a3950;
+        --subtle: #1c2c44;
+        --soft: #213861;
+        --primary: #9cbcff;
+        --accent: #729cff;
+        --mint: #49d1ba;
+        --blue: #7daaff;
+        --green: #48cbb5;
+        --purple: #af98ff;
+        --orange: #f4a665;
+        --red: #ff8095;
+        --sky: #4dc2f4;
+        --rail: #0b1424;
+        --bar: #263952;
+        --chip: #3a311f;
+        --chipText: #ffce7f;
+        --shadow: none;
       }
       * {
         box-sizing: border-box;
       }
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      fieldset,
+      legend {
+        margin: 0;
+      }
       body {
-        margin: 0;
-        background: var(--bg);
         color: var(--ink);
-        font:
-          15px/1.45 "Segoe UI",
-          system-ui,
-          -apple-system,
-          Roboto,
-          sans-serif;
+        background: var(--bg);
+        font-size: 1rem;
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
       }
-      .wrap {
-        max-width: 1240px;
-        margin: 0 auto;
-        padding: 18px 16px 40px;
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
       }
-      header {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 10px;
-        align-items: flex-end;
-        margin-bottom: 14px;
+      button,
+      select {
+        cursor: pointer;
       }
-      h1 {
-        font:
-          700 24px/1.15 Georgia,
-          "Times New Roman",
-          serif;
-        margin: 0;
+      button {
+        appearance: none;
+        padding: 0;
+        border: 0;
+        background: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        transition:
+          background-color 0.18s,
+          color 0.18s,
+          transform 0.18s,
+          box-shadow 0.18s;
       }
-      .sub {
-        color: var(--mute);
-        font-size: 13px;
-        margin-top: 4px;
+      button:active:not(:disabled) {
+        transform: scale(0.975);
       }
-      .badge {
-        background: var(--soft);
-        color: var(--acc);
-        border: 1px solid var(--acc);
-        border-radius: 99px;
-        padding: 3px 11px;
-        font-size: 12px;
-        font-weight: 600;
+      :focus-visible {
+        outline: 3px solid #5eabff;
+        outline-offset: 3px;
       }
-      .project {
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--acc);
-        margin-bottom: 5px;
+      main:focus {
+        outline: none;
       }
-      .filters {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 12px;
+      [hidden],
+      .hide {
+        display: none !important;
+      }
+      .icon {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.8;
+      }
+      .sprite {
+        position: absolute;
+        pointer-events: none;
+      }
+      .skip {
+        position: fixed;
+        top: -100px;
+        left: 16px;
+        z-index: 100;
+        background: var(--paper);
         padding: 12px;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-        gap: 10px;
-        margin-bottom: 14px;
-        align-items: end;
+        color: var(--primary);
       }
-      label {
+      .skip:focus {
+        top: 10px;
+      }
+      #shell {
+        min-height: 100vh;
+      }
+      #side {
+        width: var(--railWidth);
+        background: linear-gradient(180deg, #11244200, #09193038), var(--rail);
+        color: white;
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 12;
         display: flex;
         flex-direction: column;
-        font-size: 12px;
-        color: var(--mute);
-        gap: 3px;
+        overflow: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: #3d516e transparent;
+        transition:
+          width 0.3s var(--ease),
+          transform 0.28s var(--ease);
+      }
+      .brand-row {
+        min-height: calc(var(--top) + 15px);
+        display: flex;
+        align-items: center;
+        padding: 0 24px;
+        justify-content: space-between;
+      }
+      .wordmark {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 760;
+        font-size: 2rem;
+        letter-spacing: -1.7px;
+        line-height: 1;
+        white-space: nowrap;
+      }
+      .brandmark {
+        width: 36px;
+        height: 36px;
+        flex: none;
+        margin-top: 4px;
+      }
+      .wordmark span {
+        padding-bottom: 5px;
+      }
+      #nav,
+      .utilities {
+        padding: 0 14px;
+        display: grid;
+        gap: 5px;
+      }
+      .nav-label {
+        font-size: 0.75rem;
+        letter-spacing: 1.6px;
+        line-height: 18px;
+        font-weight: 650;
+        text-transform: uppercase;
+        margin: 26px 14px 7px;
+        color: #90a3bf;
+        white-space: nowrap;
+      }
+      .nav-label:first-child {
+        margin-top: 12px;
+      }
+      #nav button,
+      .utilities button {
+        height: 45px;
+        justify-content: start;
+        padding: 0 14px;
+        gap: 14px;
+        font-size: 0.91rem;
+        font-weight: 510;
+        line-height: 1.2;
+        border-radius: 9px;
+        white-space: nowrap;
+        color: var(--railText);
+      }
+      #side button:hover:not(:disabled) {
+        background: #ffffff10;
+        color: #fff;
+      }
+      #nav button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      #nav button[aria-current="page"],
+      #nav button[aria-current="page"]:hover {
+        background: #5ce0ca;
+        color: #0a2937;
+        font-weight: 655;
+        box-shadow: 0 3px 14px #091a3144;
+      }
+      #nav button:hover .icon,
+      .utilities button:hover .icon {
+        transform: translateY(-1px);
+      }
+      #nav button .icon,
+      .utilities button .icon {
+        transition: transform 0.2s;
+      }
+      #side button span,
+      .wordmark span {
+        transition: opacity 0.16s;
+      }
+      .side-bottom {
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        flex: 1;
+      }
+      .depot {
+        width: 100%;
+        display: block;
+        opacity: 0.85;
+        margin: 30px auto 16px;
+        height: auto;
+        max-height: 147px;
+      }
+      .utilities {
+        border-top: 1px solid #ffffff20;
+        padding-top: 12px;
+        padding-bottom: max(18px, env(safe-area-inset-bottom));
+      }
+      .workspace {
+        margin-left: var(--railWidth);
+        transition: margin-left 0.3s var(--ease);
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        padding: 0 var(--gutter);
+        height: var(--top);
+        gap: 18px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+      }
+      .icon-button,
+      .hint {
+        height: 36px;
+        width: 36px;
+        border-radius: 9px;
+        flex: none;
+        color: var(--text);
+      }
+      .icon-button:hover,
+      .hint:hover {
+        color: var(--primary);
+        background: var(--soft);
+      }
+      #menu {
+        margin-left: -8px;
+      }
+      #closeMenu {
+        display: none;
+        color: inherit;
+      }
+      .crumb,
+      .actions,
+      .subline,
+      .subline > span,
+      .tools,
+      .chart-head,
+      .legend,
+      .legend span,
+      .note,
+      .dialog-head {
+        display: flex;
+        align-items: center;
+      }
+      .crumb {
+        color: var(--muted);
+        gap: 12px;
+        font-size: 0.875rem;
+        border-left: 1px solid var(--line);
+        padding-left: 20px;
+        min-width: 0;
+      }
+      .crumb strong {
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .crumb .icon {
+        width: 14px;
+        height: 14px;
+      }
+      .actions {
+        gap: 6px;
+        margin-left: auto;
+      }
+      .action-divider {
+        width: 1px;
+        height: 22px;
+        background: var(--line);
+        margin: 0 11px;
+      }
+      .demo {
+        padding: 5px 11px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--chipText);
+        background: var(--chip);
+        border: 1px solid color-mix(in srgb, var(--chipText) 15%, transparent);
+        border-radius: 30px;
+        gap: 7px;
+        white-space: nowrap;
+      }
+      .demo:hover {
+        box-shadow: 0 0 0 3px var(--chip);
+      }
+      .demo span {
+        height: 7px;
+        width: 7px;
+        background: #e59a20;
+        border-radius: 50%;
+      }
+      main {
+        max-width: 1710px;
+        margin: auto;
+        padding: 26px var(--gutter) 0;
+      }
+      .heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 24px;
+      }
+      h1 {
+        font-size: clamp(1.65rem, 2.06vw, 2.25rem);
+        line-height: 1.22;
+        letter-spacing: -0.04em;
+        font-weight: 710;
+      }
+      .subline {
+        margin-top: 8px;
+        flex-wrap: wrap;
+        gap: 7px 16px;
+        font-size: 0.875rem;
+        color: var(--muted);
+        font-weight: 480;
+      }
+      .subline > span {
+        gap: 6px;
+      }
+      .subline > span + span {
+        padding-left: 16px;
+        border-left: 1px solid var(--line);
+      }
+      .subline .icon,
+      .note .icon {
+        width: 16px;
+        height: 16px;
+      }
+      .tools {
+        gap: 12px;
+      }
+      .tools button,
+      .reset {
+        font-size: 0.875rem;
+        font-weight: 560;
+        height: 42px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        box-shadow: var(--shadow);
+        padding: 0 15px;
+        border-radius: 9px;
+        white-space: nowrap;
+      }
+      #period .icon:last-child {
+        width: 16px;
+        transition: transform 0.2s;
+      }
+      #period[aria-expanded="true"] .icon:last-child {
+        transform: rotate(180deg);
+      }
+      .tools .icon {
+        width: 18px;
+        height: 18px;
+      }
+      #period:hover,
+      #period[aria-expanded="true"],
+      .reset:hover {
+        border-color: var(--accent);
+        color: var(--primary);
+      }
+      #filterToggle {
+        background: var(--accentFill);
+        color: white;
+        border-color: transparent;
+        box-shadow: 0 3px 8px #1c55d31f;
+      }
+      #filterToggle:hover,
+      #filterToggle[aria-expanded="true"] {
+        background: #1c46c1;
+        box-shadow: 0 3px 10px #2353d738;
+      }
+      #filterCount {
+        padding: 1px 6px;
+        font-size: 0.75rem;
+        color: #153b9e;
+        border-radius: 8px;
+        background: white;
+      }
+      .filters {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: var(--gap);
+        align-items: end;
+        animation: enter 0.24s var(--ease);
+      }
+      .filters label {
+        display: grid;
+        min-width: 0;
+        font-size: 0.875rem;
+        font-weight: 580;
+        gap: 6px;
+        color: var(--text);
+      }
+      .filters .reset {
+        color: var(--primary);
+        height: 40px;
+        background: var(--soft);
+        border-color: transparent;
+        justify-self: start;
       }
       select,
       input[type="date"] {
-        font: inherit;
-        font-size: 14px;
-        padding: 7px 8px;
-        border: 1px solid var(--line);
-        border-radius: 7px;
-        background: var(--bg);
-        color: var(--ink);
-        min-width: 0;
         width: 100%;
+        height: 40px;
+        min-width: 0;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 0 10px;
+        font-size: 0.875rem;
+        font-weight: 450;
+        color: var(--ink);
       }
-      button.reset {
-        font: inherit;
-        padding: 8px 12px;
-        border: 1px solid var(--acc);
-        background: none;
-        color: var(--acc);
-        border-radius: 7px;
-        cursor: pointer;
-        font-weight: 600;
+      select {
+        appearance: none;
+        padding-right: 30px;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        background-image:
+          linear-gradient(45deg, transparent 48%, var(--muted) 50% 65%, transparent 68%),
+          linear-gradient(135deg, transparent 37%, var(--muted) 40% 55%, transparent 58%);
+        background-position:
+          right 16px center,
+          right 11px center;
+        background-size: 6px 6px;
+        background-repeat: no-repeat;
       }
+      select:focus,
+      input[type="date"]:focus {
+        border-color: var(--accent);
+      }
+      #selections {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 16px;
+      }
+      #selections button {
+        font-size: 0.8125rem;
+        color: var(--primary);
+        font-weight: 560;
+        background: var(--soft);
+        border-radius: 6px;
+        padding: 6px 9px;
+      }
+      #selections .icon {
+        width: 15px;
+        height: 15px;
+      }
+      #selections button:hover {
+        text-decoration: underline;
+      }
+      .notice {
+        background: var(--chip);
+        color: var(--chipText);
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-bottom: var(--gap);
+        font-size: 0.875rem;
+      }
+      #results,
+      .grid,
       .kpis {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-        gap: 10px;
-        margin-bottom: 14px;
+        min-width: 0;
+        gap: var(--gap);
+      }
+      #results {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid.primary {
+        grid-template-columns: minmax(0, 1.58fr) minmax(350px, 1fr);
+      }
+      .grid.single {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .kpis {
+        grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr));
       }
       .card {
-        background: var(--card);
+        min-width: 0;
+        border-radius: 15px;
+        background: var(--paper);
         border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 14px;
-        margin-bottom: 12px;
+        padding: clamp(17px, 1.55vw, 27px);
+        box-shadow: var(--shadow);
       }
-      .kpis .card {
-        margin: 0;
+      .kpi {
+        position: relative;
+        padding: clamp(15px, 1.3vw, 23px);
+        transition:
+          box-shadow 0.23s,
+          transform 0.23s,
+          border-color 0.23s;
+        overflow: hidden;
+        isolation: isolate;
+      }
+      @media (hover: hover) {
+        .kpi:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 8px 22px #0d244010;
+          border-color: color-mix(in srgb, var(--tint) 35%, var(--line));
+        }
       }
       .kpi .l {
-        font-size: 12px;
-        color: var(--mute);
+        display: flex;
+        min-height: 34px;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.89rem;
+        font-weight: 570;
+        letter-spacing: -0.01em;
+        color: var(--text);
+      }
+      .tile-icon {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        flex: none;
+        border-radius: 10px;
+        color: var(--tint);
+        background: color-mix(in srgb, var(--tint) 11%, var(--paper));
+      }
+      .tile-icon .icon {
+        width: 19px;
+        height: 19px;
+        stroke-width: 1.9;
       }
       .kpi .v {
-        font:
-          700 25px/1.2 Georgia,
-          serif;
-        margin-top: 2px;
+        font-size: clamp(1.55rem, 1.9vw, 2rem);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.22;
+        letter-spacing: -0.038em;
+        font-weight: 720;
+        margin: 12px 0 4px;
       }
       .kpi .d {
-        font-size: 12px;
-        color: var(--mute);
+        font-size: 0.8125rem;
+        color: var(--muted);
+        font-weight: 450;
       }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-        gap: 12px;
+      .spark {
+        width: 31%;
+        max-width: 116px;
+        height: 38px;
+        position: absolute;
+        right: 7%;
+        bottom: 19px;
+        color: var(--tint);
+        z-index: -1;
       }
-      .grid .card {
-        margin-bottom: 0;
-        min-width: 0;
+      .kpi {
+        container-type: inline-size;
       }
-      .grid {
-        margin-bottom: 12px;
+      @container (max-width:230px) {
+        .spark {
+          width: 27%;
+          height: 30px;
+          bottom: 36px;
+        }
+      }
+      @container (max-width:172px) {
+        .spark {
+          display: none;
+        }
+        .kpi .l {
+          gap: 7px;
+          font-size: 0.82rem;
+        }
+        .tile-icon {
+          width: 29px;
+          height: 29px;
+        }
       }
       h2 {
-        font-size: 14px;
-        margin: 0 0 10px;
-        font-weight: 700;
+        font-size: 1.0625rem;
+        line-height: 1.4;
+        font-weight: 670;
+        letter-spacing: -0.023em;
+      }
+      .chart-head {
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .legend {
+        font-size: 0.8125rem;
+        gap: 16px;
+        color: var(--text);
+        font-weight: 520;
+      }
+      .legend span {
+        gap: 7px;
+      }
+      .legend span:before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      .legend span + span:before {
+        background: var(--mint);
+      }
+      #trend {
+        display: block;
+        margin: 0 auto;
+        max-width: 900px;
+        overflow: visible;
+      }
+      .trend-window {
+        min-width: 0;
+      }
+      [data-b="trend"] {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      [data-b="trend"] .trend-window {
+        margin: auto 0;
+      }
+      .hint {
+        width: 26px;
+        height: 26px;
+        color: var(--muted);
+      }
+      .hint .icon {
+        width: 18px;
+      }
+      [data-b="sla"] {
+        display: flex;
+        flex-direction: column;
+      }
+      #sla {
+        display: grid;
+        gap: 18px;
+        flex: 1;
+        align-content: space-around;
+        padding: 2px 0;
+      }
+      .ship-head {
+        display: grid;
+        grid-template-columns: 1fr 1fr 42px;
+        align-items: center;
+        font-size: 0.89rem;
+        font-weight: 570;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .ship-head small {
+        text-align: center;
+        white-space: nowrap;
+        font-size: 0.79rem;
+        color: var(--muted);
+        font-weight: 440;
+      }
+      .ship-head b {
+        text-align: right;
+        font-size: 0.89rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .track {
+        background: var(--bar);
+        border-radius: 4px;
+        overflow: hidden;
+        height: 8px;
+      }
+      #sla .track {
+        margin-top: 8px;
+      }
+      .track i {
+        background: var(--accent);
+        height: 100%;
+        display: block;
+        border-radius: inherit;
+        transform-origin: left;
+      }
+      .note {
+        gap: 7px;
+        margin-top: 18px;
+        font-size: 0.8125rem;
+        color: var(--muted);
       }
       .bar {
         display: grid;
-        grid-template-columns: 120px 1fr 96px;
-        gap: 8px;
+        grid-template-columns: minmax(110px, 1fr) minmax(15%, 1.45fr) minmax(76px, auto);
+        gap: 14px;
         align-items: center;
-        font-size: 13px;
-        margin: 6px 0;
+        font-size: 0.875rem;
+        color: var(--text);
+        margin-top: 15px;
       }
-      .bar i {
-        display: block;
-        height: 14px;
-        border-radius: 3px;
-        background: var(--acc);
+      .bar span:first-child {
+        overflow-wrap: anywhere;
       }
-      .bar i.bad {
-        background: var(--bad);
-      }
-      .bar i.b2 {
-        background: var(--acc2);
+      .bar .track {
+        min-width: 0;
       }
       .bar span:last-child {
         text-align: right;
-        color: var(--mute);
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        font-weight: 570;
+      }
+      #pay .track i {
+        background: var(--purple);
+      }
+      #cat .track i {
+        background: var(--mint);
       }
       .scroll {
         overflow-x: auto;
+        max-width: 100%;
+        margin-top: 16px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--line) transparent;
       }
       table {
         border-collapse: collapse;
         width: 100%;
-        font-size: 13px;
-      }
-      th,
-      td {
         text-align: left;
-        padding: 7px 9px;
-        border-bottom: 1px solid var(--line);
+        font-size: 0.875rem;
+        color: var(--text);
+      }
+      td,
+      th {
+        padding: 12px;
         white-space: nowrap;
+        border-bottom: 1px solid var(--line);
       }
       th {
-        color: var(--mute);
+        background: var(--subtle);
         font-weight: 600;
-        font-size: 12px;
+        color: var(--muted);
+        font-size: 0.8125rem;
+      }
+      td:first-child {
+        font-weight: 550;
+        color: var(--ink);
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      tbody tr:hover {
+        background: var(--subtle);
       }
       td.n,
       th.n {
         text-align: right;
+        font-variant-numeric: tabular-nums;
       }
-      .legend {
-        font-size: 12px;
-        color: var(--mute);
+      #results[data-view="returns"] #msum :is(th, td):is(:nth-child(4), :nth-child(5)),
+      #results[data-view="payouts"] #msum :is(th, td):last-child {
+        background: var(--soft);
+        color: var(--primary);
+      }
+      footer {
+        font-size: 0.8125rem;
         display: flex;
-        gap: 14px;
-        margin-bottom: 4px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 24px 0;
+        color: var(--muted);
+        flex-wrap: wrap;
       }
-      .legend s {
-        display: inline-block;
-        width: 10px;
-        height: 10px;
-        border-radius: 2px;
-        margin-right: 5px;
-        text-decoration: none;
+      dialog {
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        width: min(480px, 92vw);
+        max-height: 85dvh;
+        padding: 0;
+        box-shadow: 0 20px 65px #07152f30;
       }
-      .note {
-        font-size: 12px;
-        color: var(--mute);
+      dialog::backdrop,
+      #shade {
+        background: #06132680;
+        backdrop-filter: blur(3px);
+      }
+      dialog[open] {
+        animation: enter 0.25s var(--ease);
+      }
+      .dialog-head {
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        padding: 16px 21px;
+        z-index: 1;
+      }
+      .dialog-head h2 {
+        font-size: 1.25rem;
+      }
+      .dialog-body {
+        padding: 20px 22px 24px;
+        font-size: 0.935rem;
+        color: var(--text);
+      }
+      .dialog-body h3 {
+        color: var(--ink);
+        font-size: 0.95rem;
+        margin: 16px 0 5px;
+      }
+      .dialog-body p + p {
         margin-top: 8px;
       }
-      .hide {
-        display: none;
+      .info-box {
+        padding: 14px;
+        background: var(--soft);
+        border-radius: 10px;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      legend,
+      .motion {
+        font-weight: 630;
+        color: var(--ink);
+        margin-bottom: 9px;
+      }
+      .motion {
+        margin-top: 24px;
+      }
+      dialog label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+      dialog input {
+        accent-color: var(--accentFill);
+        width: 17px;
+        height: 17px;
+        margin: 0;
+      }
+      #preferences p {
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+      @keyframes enter {
+        from {
+          opacity: 0;
+          transform: translateY(7px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes grow {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+      @keyframes draw {
+        from {
+          stroke-dashoffset: 1;
+        }
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      #results.enter .kpi,
+      #results.enter [data-b] {
+        animation: enter 0.36s var(--ease) backwards;
+      }
+      #results.enter .kpi {
+        animation-delay: calc(var(--i) * 28ms);
+      }
+      #results.enter [data-b] {
+        animation-delay: 100ms;
+      }
+      #results.enter .track i {
+        animation: grow 0.55s var(--ease) 0.16s backwards;
+      }
+      #results.enter .trace {
+        stroke-dasharray: 1 1;
+        animation: draw 0.7s var(--ease) 0.12s backwards;
+      }
+      @media (min-width: 1001px) {
+        #shell.compact {
+          --railWidth: 78px;
+        }
+        .compact #side button span,
+        .compact .wordmark span,
+        .compact .nav-label {
+          opacity: 0;
+          visibility: hidden;
+          width: 0;
+          pointer-events: none;
+        }
+        .compact .nav-label {
+          margin: 8px auto;
+          height: 1px;
+        }
+        .compact .brand-row {
+          padding-left: 21px;
+        }
+        .compact .depot {
+          display: none;
+        }
+        .compact #nav,
+        .compact .utilities {
+          grid-template-columns: 50px;
+        }
+        .compact #side button {
+          gap: 0;
+          padding: 0 15px;
+        }
+      }
+      @media (max-height: 800px) {
+        .depot {
+          max-height: 105px;
+          margin: 14px 0;
+        }
+        .nav-label {
+          margin-top: 14px;
+        }
+        #nav button,
+        .utilities button {
+          height: 42px;
+        }
+      }
+      @media (max-height: 680px) {
+        .depot {
+          display: none;
+        }
+        .side-bottom {
+          margin-top: 16px;
+        }
+      }
+      @media (max-width: 1200px) {
+        :root {
+          --railWidth: 212px;
+          --gutter: 20px;
+        }
+        .grid.primary {
+          grid-template-columns: 1.3fr minmax(304px, 1fr);
+        }
+        .filters {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .kpi .l {
+          gap: 7px;
+          font-size: 0.83rem;
+        }
+      }
+      @media (max-width: 1000px) {
+        :root {
+          --top: 60px;
+        }
+        .workspace {
+          margin-left: 0;
+        }
+        #side {
+          width: min(282px, 88vw);
+          transform: translateX(-102%);
+          visibility: hidden;
+          transition:
+            transform 0.27s var(--ease),
+            visibility 0s 0.27s;
+        }
+        .menu-open #side {
+          transform: none;
+          visibility: visible;
+          transition: transform 0.27s var(--ease);
+        }
+        #shade {
+          display: block;
+          position: fixed;
+          inset: 0;
+          z-index: 11;
+        }
+        #closeMenu {
+          display: flex;
+        }
+        body:has(.menu-open) {
+          overflow: hidden;
+        }
+        #side {
+          overscroll-behavior: contain;
+        }
+      }
+      @media (max-width: 840px) {
+        .grid,
+        .grid.primary {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .kpis {
+          grid-template-columns: repeat(min(2, var(--columns, 4)), minmax(0, 1fr));
+        }
+        .filters {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .heading {
+          align-items: start;
+        }
+        .tools {
+          gap: 8px;
+        }
+        .tools button {
+          padding: 0 11px;
+        }
+        .kpi .l {
+          font-size: 0.9rem;
+        }
+      }
+      @media (max-width: 700px) {
+        :root {
+          --gutter: 15px;
+          --gap: 12px;
+        }
+        .topbar {
+          gap: 10px;
+        }
+        .crumb {
+          border: 0;
+          padding: 0;
+        }
+        .crumb > span,
+        .crumb > .icon {
+          display: none;
+        }
+        .actions {
+          gap: 0;
+        }
+        .action-divider {
+          margin: 0 6px;
+        }
+        .demo {
+          font-size: 0.75rem;
+          padding: 5px 9px;
+        }
+        main {
+          padding-top: 22px;
+        }
+        .heading {
+          flex-direction: column;
+          gap: 16px;
+          margin-bottom: 16px;
+        }
+        .tools {
+          width: 100%;
+        }
+        #period {
+          flex: 1;
+          justify-content: space-between;
+        }
+        .subline {
+          font-size: 0.8125rem;
+        }
+        .kpi {
+          padding: 14px;
+        }
+        .kpi .v {
+          font-size: 1.47rem;
+        }
+        .kpi .d {
+          font-size: 0.77rem;
+        }
+        .kpi .l {
+          font-size: 0.8125rem;
+        }
+        .tile-icon {
+          width: 27px;
+          height: 27px;
+          border-radius: 7px;
+        }
+        .tile-icon .icon {
+          width: 17px;
+          height: 17px;
+        }
+        .bar {
+          grid-template-columns: minmax(83px, 1.1fr) minmax(28px, 1fr) auto;
+          gap: 10px;
+          font-size: 0.8125rem;
+        }
+        .chart-head {
+          margin-bottom: 14px;
+        }
+        .filters {
+          gap: 12px;
+          padding: 12px;
+        }
+        .filters label {
+          font-size: 0.8125rem;
+        }
+        select,
+        input[type="date"] {
+          padding-left: 6px;
+          font-size: 0.8125rem;
+        }
+        #full {
+          display: none;
+        }
+      }
+      @container (max-width:159px) {
+        .kpi .l {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 7px;
+        }
+        .kpi .v {
+          margin-top: 6px;
+        }
+      }
+      @media (max-width: 470px) {
+        .kpi .l {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .kpi .v {
+          margin-top: 5px;
+        }
+        .spark {
+          display: none;
+        }
+        .kpi .d {
+          min-height: 1.1em;
+        }
+        .chart-head {
+          gap: 7px;
+        }
+        .legend {
+          font-size: 0.75rem;
+        }
+        footer {
+          font-size: 0.75rem;
+        }
+      }
+      @media (max-width: 370px) {
+        .tools {
+          gap: 6px;
+        }
+        #period .icon:last-child {
+          display: none;
+        }
+        #filterToggle {
+          padding-inline: 10px;
+        }
+        .tools button {
+          padding-inline: 8px;
+          gap: 6px;
+          font-size: 0.8125rem;
+        }
+        .kpi {
+          padding: 11px;
+        }
+        .kpi .v {
+          font-size: 1.27rem;
+        }
+        .kpi .d {
+          font-size: 0.75rem;
+        }
+        .filters {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .crumb {
+          font-size: 0.81rem;
+        }
+      }
+      @media (max-width: 410px) {
+        .tools button {
+          font-size: 0.8125rem;
+          gap: 6px;
+          padding-inline: 10px;
+        }
+        #filterToggle {
+          position: relative;
+        }
+        #filterCount {
+          position: absolute;
+          right: -6px;
+          top: -9px;
+          border: 1px solid var(--accent);
+          border-radius: 50%;
+        }
+        .crumb strong {
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+      @media (max-width: 345px) {
+        #period .icon {
+          display: none;
+        }
+        #period {
+          justify-content: center;
+        }
+        .subline {
+          gap: 6px;
+        }
+        .subline > span + span {
+          padding-left: 6px;
+        }
+        .ship-head {
+          grid-template-columns: 1fr auto 37px;
+          gap: 6px;
+        }
+        .ship-head small {
+          font-size: 0.75rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+      html[data-reduce] *,
+      html[data-reduce] *::before,
+      html[data-reduce] *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
       }
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <header>
-        <div>
-          <div class="project">Toniq Retail Brands &middot; Project 1</div>
-          <h1>Sales &amp; Warehouse</h1>
-          <div class="sub">5 marketplaces &middot; 3 warehouses &middot; 1 Jan – 16 Dec 2026</div>
+    <svg class="sprite" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="ico-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6" /></symbol>
+        <symbol id="ico-grid" viewBox="0 0 24 24">
+          <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z" />
+        </symbol>
+        <symbol id="ico-chart" viewBox="0 0 24 24">
+          <path d="M3 3v18h18 M7 15l4-5 4 2 6-7 M16 5h5v5" />
+        </symbol>
+        <symbol id="ico-store" viewBox="0 0 24 24">
+          <path
+            d="M3 9l2-6h14l2 6c0 4-5 4.5-6 1-1 3.5-5 3.5-6 0-1 3.5-6 3-6-1Z M5 13v8h14v-8 M10 21v-6h4v6"
+          />
+        </symbol>
+        <symbol id="ico-warehouse" viewBox="0 0 24 24">
+          <path d="M2 21V8l10-5 10 5v13h-4V10H6v11H2Z M9 21v-4h6v4z M9 14h6" />
+        </symbol>
+        <symbol id="ico-return" viewBox="0 0 24 24">
+          <path d="M4 10a8.5 8.5 0 1 1 1.5 8M4 4v6h6 M8 13h7v5" />
+        </symbol>
+        <symbol id="ico-wallet" viewBox="0 0 24 24">
+          <path
+            d="M4 6h15a2 2 0 012 2v11a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2l12-2v4 M21 11h-5a2.5 2.5 0 000 5h5 M16 13.5h.1"
+          />
+        </symbol>
+        <symbol id="ico-list" viewBox="0 0 24 24">
+          <path d="M5 3h14v18l-3-2-4 2-4-2-3 2V3Z M9 7h6M9 11h6M9 15h3" />
+        </symbol>
+        <symbol id="ico-settings" viewBox="0 0 24 24">
+          <path
+            d="M10 2h4l.6 2.6 2.2 1.3 2.6-.8 2 3.5-1.9 1.9v3l1.9 1.9-2 3.5-2.6-.8-2.2 1.3L14 22h-4l-.6-2.6-2.2-1.3-2.6.8-2-3.5 1.9-1.9v-3L2.6 8.6l2-3.5 2.6.8 2.2-1.3Z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0"
+          />
+        </symbol>
+        <symbol id="ico-help" viewBox="0 0 24 24">
+          <path
+            d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z M9 9a3 3 0 1 1 4.7 2.5c-1 .7-1.7 1-1.7 2.5m0 3h.01"
+          />
+        </symbol>
+        <symbol id="ico-panel" viewBox="0 0 24 24">
+          <path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z M9 3v18" />
+        </symbol>
+        <symbol id="ico-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+        <symbol id="ico-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol id="ico-moon" viewBox="0 0 24 24">
+          <path d="M21 13A9 9 0 0 1 11 3a9.1 9.1 0 1 0 10 10Z" />
+        </symbol>
+        <symbol id="ico-sun" viewBox="0 0 24 24">
+          <path
+            d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"
+          />
+        </symbol>
+        <symbol id="ico-expand" viewBox="0 0 24 24">
+          <path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5" />
+        </symbol>
+        <symbol id="ico-shrink" viewBox="0 0 24 24">
+          <path d="M8 4v5H3m18 0h-5V4M3 15h5v5m8 0v-5h5" />
+        </symbol>
+        <symbol id="ico-calendar" viewBox="0 0 24 24">
+          <path d="M3 6a1 1 0 011-1h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1Z M8 3v4m8-4v4M3 10h18" />
+        </symbol>
+        <symbol id="ico-filter" viewBox="0 0 24 24">
+          <path
+            d="M3 6h3m4 0h11M3 12h10m4 0h4M3 18h5m4 0h9M10 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0M12 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0"
+          />
+        </symbol>
+        <symbol id="ico-info" viewBox="0 0 24 24">
+          <path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M12 11v5m0-8v.1" />
+        </symbol>
+        <symbol id="ico-clock" viewBox="0 0 24 24">
+          <path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M12 6v6l4 2" />
+        </symbol>
+        <symbol id="ico-revenue" viewBox="0 0 24 24">
+          <path d="M6 4h12M6 9h12M6 4h4a5 5 0 0 1 0 10H7l8 7" />
+        </symbol>
+        <symbol id="ico-bag" viewBox="0 0 24 24">
+          <path d="M5 7h14l2 14H3L5 7Z M9 10V6a3 3 0 0 1 6 0v4" />
+        </symbol>
+        <symbol id="ico-truck" viewBox="0 0 24 24">
+          <path
+            d="M2 18h2m4 0h8m4 0h2v-6l-4-4h-4V5H2v10m12-7v10 M14 12h8 M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M20 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0"
+          />
+        </symbol>
+        <symbol id="ico-package" viewBox="0 0 24 24">
+          <path d="M3 7l9-5 9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5" />
+        </symbol>
+        <symbol id="ico-alert" viewBox="0 0 24 24">
+          <path d="M10.3 4a2 2 0 0 1 3.4 0l8.1 14A2 2 0 0 1 20 21H4a2 2 0 0 1-1.8-3Z M12 9v5m0 3h.01" />
+        </symbol>
+        <symbol id="ico-courier" viewBox="0 0 24 24">
+          <path d="M4 14H2V6l6-3 6 3v4M2 6l6 3 6-3M8 9v5m4 3h9m-4-4 4 4-4 4" />
+        </symbol>
+        <symbol id="ico-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#main">Skip to dashboard</a>
+    <div id="shell">
+      <aside id="side" aria-label="Dashboard navigation">
+        <div class="brand-row">
+          <div class="wordmark" aria-label="Toniq">
+            <svg viewBox="0 0 40 40" class="brandmark" aria-hidden="true">
+              <path fill="#5de3cf" d="M1 7h38l-5 9H22L12 34H2l10-18H1Z" />
+              <path fill="#3693fb" d="M24 19h10l-8.5 15h-10Z" />
+            </svg>
+            <span>toniq</span>
+          </div>
+          <button class="icon-button" id="closeMenu" aria-label="Close navigation">
+            <svg class="icon" aria-hidden="true"><use href="#ico-close" /></svg>
+          </button>
         </div>
-        <span class="badge">Demo &middot; Generated orders</span>
-      </header>
-      <main id="p1">
-        <section class="filters" id="f1" aria-label="Filters"></section>
-        <div class="kpis" id="k1"></div>
-        <div class="grid">
-          <div class="card" data-b="trend">
-            <h2>Monthly orders received vs net sales, 2026</h2>
-            <div class="legend">
-              <span><s style="background: var(--acc)"></s>Received</span
-              ><span><s style="background: var(--acc2)"></s>Net sales</span>
+        <nav id="nav" aria-label="Project 1">
+          <p class="nav-label">Workspace</p>
+          <button data-view="overview" aria-current="page" aria-label="Overview" title="Overview">
+            <svg class="icon" aria-hidden="true"><use href="#ico-grid" /></svg><span>Overview</span>
+          </button>
+          <button data-view="sales" aria-label="Sales analytics" title="Sales analytics">
+            <svg class="icon" aria-hidden="true"><use href="#ico-chart" /></svg><span>Sales analytics</span>
+          </button>
+          <button data-view="marketplaces" aria-label="Marketplaces" title="Marketplaces">
+            <svg class="icon" aria-hidden="true"><use href="#ico-store" /></svg><span>Marketplaces</span>
+          </button>
+          <p class="nav-label">Operations</p>
+          <button data-view="warehouse" aria-label="Warehouse" title="Warehouse">
+            <svg class="icon" aria-hidden="true"><use href="#ico-warehouse" /></svg><span>Warehouse</span>
+          </button>
+          <button data-view="returns" aria-label="Returns" title="Returns">
+            <svg class="icon" aria-hidden="true"><use href="#ico-return" /></svg><span>Returns</span>
+          </button>
+          <button data-view="payouts" aria-label="Payouts" title="Payouts">
+            <svg class="icon" aria-hidden="true"><use href="#ico-wallet" /></svg><span>Payouts</span>
+          </button>
+          <button data-view="orders" aria-label="Order details" title="Order details">
+            <svg class="icon" aria-hidden="true"><use href="#ico-list" /></svg><span>Order details</span>
+          </button>
+        </nav>
+        <div class="side-bottom">
+          <svg
+            class="depot"
+            viewBox="0 0 240 135"
+            aria-hidden="true"
+            fill="none"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <defs>
+              <linearGradient id="building" x2="0.1" y2="1">
+                <stop stop-color="#2b527c" />
+                <stop offset="1" stop-color="#142a48" />
+              </linearGradient>
+              <pattern id="ribs" width="5" height="10" patternUnits="userSpaceOnUse">
+                <path d="M0 0v10" stroke="#42648a" stroke-width=".9" />
+              </pattern>
+              <pattern id="door" width="8" height="4" patternUnits="userSpaceOnUse">
+                <path d="M0 0h8" stroke="#4d7395" stroke-width="1.5" />
+              </pattern>
+            </defs>
+            <g stroke="#345275" stroke-width=".9">
+              <path
+                d="M0 89h9V57h12v8h10V43h7v-5h8v5h7v39h136V60h14V36h17v36h10v-8h10M14 64v13m23-26v6m6-6v6m166-14v12m5-12v12"
+              />
+              <path
+                d="M23 24h31c0-6-7-7-10-5-2-11-15-8-14-1-5-1-7 2-7 6Zm125-8h13m-3 4h16M31 118l74 14m63-6 65-21"
+              />
+              <path d="m5 102 99 21 130-39M8 108l55 12m147-15 23-8" />
+            </g>
+            <g stroke="#52769d" stroke-width="1">
+              <path d="m24 58 41-25 42 19v58l-83-15Z" fill="url(#building)" />
+              <path d="m107 52 78-20v58l-78 20Z" fill="#142c4e" />
+              <path d="m107 52 78-20v58l-78 20Z M24 58l83 7v45l-83-15Z" fill="url(#ribs)" />
+              <path d="m24 58 41-25 42 19 78-20-42-14-78 15-41 25Z" fill="#294a71" />
+              <path d="M20 58 65 31l42 18 82-18-46-15-78 15m8 4 78-16M82 39l79-16M94 44l79-17" />
+              <path d="m24 61 83 7 78-21" stroke="#46c9c7" stroke-width="1.6" />
+              <path d="m34 96 1-25 23 3v26m12 2V75l25 3v29" fill="#102643" />
+              <path d="m35 97V72l23 2v27m12 2V76l25 2v29" fill="url(#door)" />
+              <path d="m49 53 14-8 16 6m-26 3 21 1" />
+              <path d="m118 76 57-16v-7l-57 16Z" fill="#286884" stroke="#41969e" />
+              <path d="M129 66v7m12-10v7m11-10v7m12-10v7" />
+              <path
+                d="m14 90 11-4 11 2v12l-10 4-12-3zm0 0 12 3 10-5m-10 5v11M44 99l11-5 13 3v12l-11 5-13-3zm0 0 13 4 11-6m-11 6v11"
+                fill="#1c3757"
+              />
+            </g>
+            <g stroke="#5891ab" stroke-width="1">
+              <path d="m134 86 41-13 19 4v23l-42 14-18-5Z" fill="#1d405e" />
+              <path d="m134 86 18 5 42-14-19-4Z" fill="#365c7e" />
+              <path d="M152 91v23m-15-24v15l12 3V93Z" />
+              <path d="m157 102 30-10m-30 6 21-7" stroke="#51ccc5" />
+              <path d="m194 84 12-4 14 4 7 9v7l-16 6-17-4Z" fill="#1e626f" />
+              <path d="m194 84 16 4 10-4m-10 4 6 8 10-3m-22 1 6 2-4-7-7-2v6Z" fill="#122441" />
+              <path d="m218 99 6-2" stroke="#5be0cb" />
+              <path
+                d="M167 110a4 5 0 1 1-8 0 4 5 0 0 1 8 0m37-8a4 5 0 1 1-8 0 4 5 0 0 1 8 0"
+                fill="#0e1e33"
+              />
+            </g>
+          </svg>
+
+          <div class="utilities">
+            <button id="settings" title="Settings" aria-label="Settings">
+              <svg class="icon" aria-hidden="true"><use href="#ico-settings" /></svg><span>Settings</span>
+            </button>
+            <button id="help" title="Dashboard guide" aria-label="Dashboard guide">
+              <svg class="icon" aria-hidden="true"><use href="#ico-help" /></svg
+              ><span>Dashboard guide</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+      <div id="shade" hidden></div>
+      <div class="workspace" id="workspace">
+        <header class="topbar">
+          <button
+            class="icon-button"
+            id="menu"
+            aria-controls="side"
+            aria-expanded="true"
+            aria-label="Collapse navigation"
+            title="Collapse navigation"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#ico-panel" /></svg>
+          </button>
+          <div class="crumb">
+            <span>Control Tower</span><svg class="icon" aria-hidden="true"><use href="#ico-right" /></svg
+            ><strong id="where">Overview</strong>
+          </div>
+          <div class="actions">
+            <button class="demo" id="demo" title="About this demo"><span></span>Demo data</button>
+            <div class="action-divider"></div>
+            <button
+              class="icon-button"
+              id="appearance"
+              title="Switch to dark mode"
+              aria-label="Switch to dark mode"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#ico-moon" /></svg>
+            </button>
+            <button
+              class="icon-button"
+              id="full"
+              title="Enter full screen"
+              aria-label="Enter full screen"
+              hidden
+            >
+              <svg class="icon" aria-hidden="true"><use href="#ico-expand" /></svg>
+            </button>
+          </div>
+        </header>
+        <main id="main" tabindex="-1">
+          <div id="p1">
+            <div class="heading">
+              <div>
+                <h1 id="title">Sales &amp; Warehouse</h1>
+                <div class="subline">
+                  <span
+                    ><svg class="icon" aria-hidden="true"><use href="#ico-store" /></svg
+                    ><span id="marketCaption">5 marketplaces</span></span
+                  >
+                  <span
+                    ><svg class="icon" aria-hidden="true"><use href="#ico-warehouse" /></svg
+                    ><span id="warehouseCaption">3 warehouses</span></span
+                  >
+                </div>
+              </div>
+              <div class="tools">
+                <button id="period" aria-expanded="false" aria-controls="f1">
+                  <svg class="icon" aria-hidden="true"><use href="#ico-calendar" /></svg
+                  ><span id="dateText">1 Jan – 16 Dec 2026</span
+                  ><svg class="icon" aria-hidden="true"><use href="#ico-down" /></svg>
+                </button>
+                <button id="filterToggle" aria-expanded="false" aria-controls="f1">
+                  <svg class="icon" aria-hidden="true"><use href="#ico-filter" /></svg>Filters<span
+                    id="filterCount"
+                    hidden
+                  ></span>
+                </button>
+              </div>
             </div>
-            <svg
-              id="trend"
-              viewBox="0 0 560 190"
-              width="100%"
-              role="img"
-              aria-label="Monthly trend"
-            ></svg>
+            <section class="filters card" id="f1" aria-label="Filters" hidden></section>
+            <div id="selections" aria-label="Applied filters" hidden></div>
+            <p id="notice" class="notice" role="status" hidden></p>
+            <div id="results">
+              <section id="k1" class="kpis" aria-label="Key metrics"></section>
+              <div class="grid primary">
+                <section class="card" data-b="trend">
+                  <div class="chart-head">
+                    <h2>Sales trend</h2>
+                    <div class="legend"><span>Order value</span><span>Net sales</span></div>
+                  </div>
+                  <div class="trend-window">
+                    <svg
+                      id="trend"
+                      viewBox="0 0 600 212"
+                      width="100%"
+                      role="img"
+                      aria-label="Monthly order value and net sales in rupees, 2026"
+                    ></svg>
+                  </div>
+                </section>
+                <section class="card" data-b="sla">
+                  <div class="chart-head">
+                    <h2>Warehouse SLA breaches</h2>
+                    <button
+                      class="hint"
+                      id="explainSla"
+                      aria-label="How SLA breaches are calculated"
+                      title="How SLA breaches are calculated"
+                    >
+                      <svg class="icon" aria-hidden="true"><use href="#ico-info" /></svg>
+                    </button>
+                  </div>
+                  <div id="sla"></div>
+                  <div class="note">
+                    <svg class="icon" aria-hidden="true"><use href="#ico-clock" /></svg
+                    ><span>Shipped more than 24 hours after receipt.</span>
+                  </div>
+                </section>
+              </div>
+              <div class="grid">
+                <section class="card" data-b="mk">
+                  <h2>Net sales by marketplace</h2>
+                  <div id="mk"></div>
+                </section>
+                <section class="card" data-b="pay">
+                  <h2>Net payout by marketplace</h2>
+                  <div id="pay"></div>
+                  <div class="note">Estimated using sample fees.</div>
+                </section>
+              </div>
+              <div class="grid">
+                <section class="card" data-b="cat">
+                  <h2>Net sales by category</h2>
+                  <div id="cat"></div>
+                </section>
+                <section class="card" data-b="top">
+                  <h2>Top 5 styles by net sales</h2>
+                  <div class="scroll" role="region" tabindex="0" aria-label="Top styles">
+                    <table id="top"></table>
+                  </div>
+                </section>
+              </div>
+              <section class="card" data-b="msum">
+                <h2>Marketplace summary</h2>
+                <div class="scroll" role="region" tabindex="0" aria-label="Marketplace summary">
+                  <table id="msum"></table>
+                </div>
+                <div class="note">Each order total is followed by its value in rupees.</div>
+              </section>
+              <section class="card" data-b="tbl">
+                <h2>Latest orders</h2>
+                <div class="scroll" role="region" tabindex="0" aria-label="Latest orders">
+                  <table id="tbl"></table>
+                </div>
+              </section>
+            </div>
+            <footer>Toniq Retail Brands <span>·</span> Project 1 <span>·</span> Generated orders</footer>
           </div>
-          <div class="card" data-b="sla">
-            <h2>SLA breach % by warehouse</h2>
-            <div id="sla"></div>
-            <div class="note">Breach = shipped more than 24 hours after the order was received.</div>
-          </div>
-        </div>
-        <div class="grid">
-          <div class="card" data-b="mk">
-            <h2>Net sales by marketplace</h2>
-            <div id="mk"></div>
-          </div>
-          <div class="card" data-b="pay">
-            <h2>Net payout by marketplace</h2>
-            <div id="pay"></div>
-          </div>
-        </div>
-        <div class="grid">
-          <div class="card" data-b="cat">
-            <h2>Net sales by category</h2>
-            <div id="cat"></div>
-          </div>
-          <div class="card" data-b="top">
-            <h2>Top 5 styles by net sales</h2>
-            <div class="scroll"><table id="top"></table></div>
-          </div>
-        </div>
-        <div class="card" data-b="msum">
-          <h2>Marketplace summary (orders and value)</h2>
-          <div class="scroll"><table id="msum"></table></div>
-        </div>
-        <div class="card" data-b="tbl">
-          <h2>Latest orders</h2>
-          <div class="scroll"><table id="tbl"></table></div>
-          <div class="note">
-            Gross revenue is value at MRP. Net sales are delivered orders. Net payout is after
-            marketplace commission and a fixed fee per unit. These rates are placeholders until the real
-            settlement data is connected.
-          </div>
-        </div>
-      </main>
+        </main>
+      </div>
     </div>
+    <dialog id="guide" aria-labelledby="guideTitle">
+      <div class="dialog-head">
+        <h2 id="guideTitle">Dashboard guide</h2>
+        <button class="icon-button" aria-label="Close guide" data-dismiss>
+          <svg class="icon" aria-hidden="true"><use href="#ico-close" /></svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <p class="info-box">
+          This demo uses generated orders from 1 January to 16 December 2026. It has no live connection to
+          Unicommerce.
+        </p>
+        <h3>Reading the figures</h3>
+        <p>
+          Mini charts follow the months from January to December. December only includes orders through 16
+          December.
+        </p>
+        <p>
+          Gross revenue uses the maximum retail price (MRP). Order value uses the selling price. Net sales
+          include delivered orders only.
+        </p>
+        <p>
+          Net payout is an estimate after sample marketplace commissions and a fixed fee per unit. It is not
+          a settlement figure.
+        </p>
+        <h3>Warehouse SLA breaches</h3>
+        <p>
+          An order counts as late if it shipped more than 24 hours after receipt. The breach rate divides
+          late shipments by all shipments from that warehouse.
+        </p>
+        <h3>Exploring the dashboard</h3>
+        <p>
+          Use the calendar for dates or Filters for all eight options. Filters carry across views.
+          Department selection changes which figures and reports are available.
+        </p>
+      </div>
+    </dialog>
+    <dialog id="preferences" aria-labelledby="settingsTitle">
+      <div class="dialog-head">
+        <h2 id="settingsTitle">Settings</h2>
+        <button class="icon-button" aria-label="Close settings" data-dismiss>
+          <svg class="icon" aria-hidden="true"><use href="#ico-close" /></svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <fieldset>
+          <legend>Colour theme</legend>
+          <label><input type="radio" name="theme" value="light" />Light</label>
+          <label><input type="radio" name="theme" value="dark" />Dark</label>
+          <label><input type="radio" name="theme" value="system" />System</label>
+        </fieldset>
+        <label class="motion"><input type="checkbox" id="reduce" />Reduce motion</label>
+        <p>Your device’s reduced motion setting always takes priority.</p>
+      </div>
+    </dialog>
+
     <script>
       // Project 1. Sales and warehouse dashboard based on https://dineshscmanalyst.github.io/Sales/
       // This standalone demo generates repeatable sample orders using the embedded catalogue.
@@ -348,20 +1751,7 @@
           (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296
       )(21);
       const pick = (a) => a[Math.floor(random() * a.length)];
-      const months = [
-        "Jan",
-        "Feb",
-        "Mar",
-        "Apr",
-        "May",
-        "Jun",
-        "Jul",
-        "Aug",
-        "Sep",
-        "Oct",
-        "Nov",
-        "Dec",
-      ];
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
       const marketplaces = ["NYKAA_FASHION", "MYNTRAPPMP", "AJIO_OMNI", "NYKAA_COM", "TATACLIQ"];
       const commissions = {
           NYKAA_FASHION: 0.28,
@@ -480,15 +1870,6 @@
         reset.type = "button";
         reset.className = "reset";
         reset.textContent = "Reset filters";
-        reset.onclick = () => {
-          box.querySelectorAll("select,input").forEach((control) => {
-            control.value = "";
-          });
-          Object.keys(state).forEach((key) => {
-            state[key] = "";
-          });
-          redraw();
-        };
         box.appendChild(reset);
       }
       function table(el, head, body, num = []) {
@@ -546,16 +1927,155 @@
           .map(([n, val]) => ({ n, val }))
           .sort((a, b) => b.val - a.val);
       }
-      function bars(el, g, txt, cls) {
-        const mx = Math.max(1, ...g.map((x) => x.val));
-        el.innerHTML = g.length
-          ? g
+      // Visual styling only. The order source, business rules and department masks stay shared.
+      const channelNames = {
+        NYKAA_FASHION: "Nykaa Fashion",
+        MYNTRAPPMP: "Myntra",
+        AJIO_OMNI: "AJIO",
+        NYKAA_COM: "Nykaa.com",
+        TATACLIQ: "TATA CLiQ",
+      };
+      const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
+      function bars(el, groups, format) {
+        const max = Math.max(1, ...groups.map((item) => item.val));
+        el.innerHTML =
+          groups
+            .map(
+              (item) => `
+    <div class="bar">
+      <span title="${item.n}">${channelNames[item.n] || item.n}</span>
+      <div class="track"><i style="width:${(100 * item.val) / max}%"></i></div>
+      <span>${format(item)}</span>
+    </div>`,
+            )
+            .join("") || '<div class="note">No data for these filters.</div>';
+      }
+      function warehouseChart(rows) {
+        $("sla").innerHTML = rows
+          .map((w) => {
+            const rate = w.t ? w.val + "%" : "—";
+            const text = w.t
+              ? w.k.toLocaleString("en-IN") + " / " + w.t.toLocaleString("en-IN")
+              : "No shipments";
+            return `<div>
+      <div class="ship-head">
+        <span>${w.n}</span><small>${text}</small><b>${rate}</b>
+      </div>
+      <div class="track"><i style="width:${w.val}%;background:var(${w.val > 35 ? "--orange" : "--mint"})"></i></div>
+    </div>`;
+          })
+          .join("");
+      }
+      const accents = [
+        ["revenue", "blue"],
+        ["bag", "purple"],
+        ["truck", "green"],
+        ["return", "orange"],
+        ["courier", "red"],
+        ["package", "sky"],
+        ["alert", "red"],
+        ["wallet", "green"],
+      ];
+      function sparkline(series, i) {
+        const high = Math.max(1, ...series);
+        const points = series.map((value, j) => [
+          +((j * 96) / 11).toFixed(1),
+          +(32 - (value * 29) / high).toFixed(1),
+        ]);
+        const d = "M" + points.map((p) => p.join(",")).join(" L");
+        return `<svg class="spark" viewBox="0 0 96 36" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="tone${i}" x2="0" y2="1">
+    <stop stop-color="currentColor" stop-opacity=".23"/><stop offset="1" stop-color="currentColor" stop-opacity=".01"/>
+    </linearGradient></defs>
+    <path d="${d}V36H0Z" fill="url(#tone${i})"/>
+    <path d="${d}" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" vector-effect="non-scaling-stroke" fill="none"/>
+  </svg>`;
+      }
+      function monthlySeries(rows) {
+        const values = accents.map(() => Array(12).fill(0));
+        for (const row of rows) {
+          const m = row.date.getMonth();
+          values[0][m] += row.mv;
+          values[1][m]++;
+          if (row.ship) {
+            values[2][m]++;
+            if (row.hrs > 24) values[6][m]++;
+          }
+          if (row.st === "Customer return") values[3][m]++;
+          if (row.st === "Courier return") values[4][m]++;
+          if (row.st === "Delivered") values[5][m]++;
+          values[7][m] += row.pay;
+        }
+        values[6] = values[6].map((n, m) => (values[2][m] ? (n * 100) / values[2][m] : 0));
+        return values;
+      }
+      function metricCard(k, i, series) {
+        const [glyph, tone] = accents[i];
+        const spark = series[i].filter(Boolean).length > 1 ? sparkline(series[i], i) : "";
+        return `<article class="card kpi" style="--tint:var(--${tone});--i:${i}">
+    <div class="l"><span class="tile-icon">${icon(glyph)}</span>${k[0]}</div>
+    <div class="v">${k[1]}</div><div class="d">${k[2]}</div>${spark}</article>`;
+      }
+      let monthlyChart;
+      function salesChart(orderValues, netValues) {
+        const svg = $("trend"),
+          narrow = svg.parentElement.clientWidth < 500;
+        monthlyChart = { orderValues, netValues, narrow };
+        const width = narrow ? 360 : 600,
+          height = narrow ? 195 : 212;
+        const base = height - 30;
+        const ceiling = Math.max(...orderValues);
+        const tick = Math.max(1, Math.pow(10, Math.floor(Math.log10(Math.max(1, ceiling / 4)))));
+        const step = Math.ceil(ceiling / (4 * tick)) * tick || 1;
+        const x = (i) => +(58 + i * ((width - 75) / 11)).toFixed(2);
+        const y = (value) => +(base - ((base - 13) * value) / (4 * step)).toFixed(2);
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+        const axis = (val) =>
+          val >= 1000 && val < 1e5
+            ? "₹" + val / 1000 + "k"
+            : fmt(val)
+                .replace(/\.00 /, " ")
+                .replace(/(\.\d)0 /, "$1 ");
+        let chart = `<defs><linearGradient id="areaFill" x2="0" y2="1">
+    <stop stop-color="var(--accent)" stop-opacity=".17"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".015"/></linearGradient></defs>`;
+        if (!ceiling) {
+          svg.innerHTML =
+            '<text x="50%" y="50%" font-size="15" fill="var(--muted)" text-anchor="middle">No orders for these filters.</text>';
+          return;
+        }
+        for (let i = 0; i <= 4; i++) {
+          const yy = y(i * step);
+          chart += `<line x1="58" x2="${width - 17}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-dasharray="${i ? "4 4" : "none"}"/>
+      <text x="49" y="${yy + 4}" text-anchor="end" font-size="12" fill="var(--muted)">${axis(i * step)}</text>`;
+        }
+        chart += months
+          .map((m, i) =>
+            narrow && i % 2 === 1 && i !== 11
+              ? ""
+              : `<text x="${x(i)}" y="${height - 6}" text-anchor="middle" font-size="12" fill="var(--muted)">${m}</text>`,
+          )
+          .join("");
+        function line(arr, colour, fill) {
+          const d = "M" + arr.map((v, i) => x(i) + "," + y(v)).join(" L");
+          return (
+            (fill ? `<path d="${d}V${base}H58Z" fill="url(#areaFill)"/>` : "") +
+            `<path class="trace" pathLength="1" d="${d}" stroke="${colour}" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>` +
+            arr
               .map(
-                (x) =>
-                  `<div class="bar"><span>${x.n}</span><i class="${cls ? cls(x) : ""}" style="width:${Math.max(2, (x.val / mx) * 100)}%"></i><span>${txt(x)}</span></div>`,
+                (v, i) =>
+                  `<circle cx="${x(i)}" cy="${y(v)}" r="3.2" fill="var(--paper)" stroke="${colour}" stroke-width="1.9"/>`,
               )
               .join("")
-          : '<div class="note">No data for these filters.</div>';
+          );
+        }
+        chart += line(orderValues, "var(--accent)", true) + line(netValues, "var(--mint)", false);
+        chart += months
+          .map(
+            (m, i) =>
+              `<rect x="${x(i) - (x(1) - x(0)) / 2}" width="${x(1) - x(0)}" y="0" height="${base + 5}" fill="transparent"><title>${m} 2026 · Order value ${fmt(orderValues[i])} · Net sales ${fmt(netValues[i])}</title></rect>`,
+          )
+          .join("");
+        svg.innerHTML = chart;
       }
 
       /* ---------- Project 1 ---------- */
@@ -596,6 +2116,7 @@
           ns = T((o) => o.st === "Delivered");
         const br = sh.n ? Math.round((sh.b.filter((o) => o.hrs > 24).length / sh.n) * 100) : null,
           np = sum(a, (o) => o.pay);
+        const series = monthlySeries(a);
         $("k1").innerHTML = [
           ["Gross revenue", fmt(sum(a, (o) => o.mv)), "Order value at MRP"],
           ["Orders received", a.length.toLocaleString("en-IN"), "Value " + fmt(sum(a, (o) => o.v))],
@@ -606,10 +2127,7 @@
           ["SLA breach", br === null ? "—" : br + "%", "Shipped after 24 hours"],
           ["Net payout", fmt(np), "On delivered orders"],
         ]
-          .map(
-            (k) =>
-              `<div class="card kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[2]}</div></div>`,
-          )
+          .map((k, i) => metricCard(k, i, series))
           .join("");
         const o = Array(12).fill(0),
           f = Array(12).fill(0);
@@ -617,35 +2135,13 @@
           o[r.date.getMonth()] += r.v;
           if (r.st === "Delivered") f[r.date.getMonth()] += r.v;
         });
-        const mx = Math.max(1, ...o),
-          x = (i) => 40 + i * (500 / 11),
-          y = (v) => 160 - (v / mx) * 135;
-        const line = (arr, c) =>
-          `<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${arr.map((v, i) => x(i) + "," + y(v)).join(" ")}"/>` +
-          arr.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="${c}"/>`).join("");
-        let g = "";
-        for (let i = 0; i <= 3; i++) {
-          const yy = 160 - i * 45;
-          g += `<line x1="40" x2="540" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="34" y="${yy + 4}" text-anchor="end" font-size="10" fill="var(--mute)">${fmt((mx * i) / 3).replace("₹", "")}</text>`;
-        }
-        g += months
-          .map(
-            (n, i) =>
-              `<text x="${x(i)}" y="180" text-anchor="middle" font-size="10" fill="var(--mute)">${n}</text>`,
-          )
-          .join("");
-        $("trend").innerHTML = g + line(f, "var(--acc2)") + line(o, "var(--acc)");
+        salesChart(o, f);
         const sl = warehouses.map((w) => {
           const b = sh.b.filter((o) => o.wh === w),
             k = b.filter((o) => o.hrs > 24).length;
           return { n: w, val: b.length ? Math.round((k / b.length) * 100) : 0, k, t: b.length };
         });
-        bars(
-          $("sla"),
-          sl,
-          (x) => `${x.val}% (${x.k}/${x.t})`,
-          (x) => (x.val > 35 ? "bad" : ""),
-        );
+        warehouseChart(sl);
         bars(
           $("mk"),
           groupTotals(
@@ -663,7 +2159,6 @@
             (o) => o.pay,
           ),
           (x) => fmt(x.val),
-          () => "b2",
         );
         bars(
           $("cat"),
@@ -696,7 +2191,7 @@
           .map((m) => {
             const b = a.filter((o) => o.m === m);
             return R([
-              m,
+              channelNames[m] || m,
               cell(b),
               cell(b.filter((o) => o.ship)),
               cell(b.filter((o) => o.st === "Customer return")),
@@ -736,7 +2231,18 @@
           a
             .slice(0, 8)
             .map((r) =>
-              R([ds(r.date), r.id, r.s.id, r.s.brand, r.s.cat, r.m, r.wh, r.q, fmt(r.v), r.st]),
+              R([
+                ds(r.date),
+                r.id,
+                r.s.id,
+                r.s.brand,
+                r.s.cat,
+                channelNames[r.m] || r.m,
+                r.wh,
+                r.q,
+                fmt(r.v),
+                r.st,
+              ]),
             ),
           [7, 8],
         );
@@ -745,10 +2251,285 @@
         document
           .querySelectorAll("#p1 [data-b]")
           .forEach((e) => e.classList.toggle("hide", !!v && !v[1].includes(e.dataset.b)));
+        arrange(a.length);
       }
 
+      // Sidebar views share one set of filters and only expose existing department panels.
+      const views = {
+        overview: { title: "Sales & Warehouse" },
+        sales: {
+          title: "Sales analytics",
+          metrics: [0, 1, 2, 5],
+          blocks: ["trend", "mk", "cat", "top", "msum"],
+        },
+        marketplaces: { title: "Marketplaces", metrics: [0, 1, 5, 7], blocks: ["mk", "pay", "msum"] },
+        warehouse: { title: "Warehouse", metrics: [1, 2, 6], blocks: ["sla", "tbl"] },
+        returns: { title: "Returns", metrics: [3, 4], blocks: ["msum"] },
+        payouts: { title: "Payouts", metrics: [5, 7], blocks: ["pay", "msum"] },
+        orders: { title: "Order details", metrics: [1, 2, 3, 4], blocks: ["tbl"] },
+      };
+      const shell = $("shell"),
+        navigation = [...$("nav").querySelectorAll("button")];
+      const filtersPanel = $("f1"),
+        fields = [...filtersPanel.querySelectorAll("select,input")];
+      const root = document.documentElement,
+        narrowScreen = window.matchMedia("(max-width: 1000px)");
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+      let current = "overview";
+      function saved(key, fallback) {
+        try {
+          return localStorage.getItem("toniq.sales." + key) ?? fallback;
+        } catch {
+          return fallback;
+        }
+      }
+      function save(key, value) {
+        try {
+          localStorage.setItem("toniq.sales." + key, value);
+        } catch {
+          /* Local storage may be disabled in file previews. */
+        }
+      }
+      function labelButton(el, text) {
+        el.title = text;
+        el.setAttribute("aria-label", text);
+      }
+      function theme(mode) {
+        const choice = ["light", "dark", "system"].includes(mode) ? mode : "system";
+        const dark = choice === "dark" || (choice === "system" && systemDark.matches);
+        root.dataset.theme = dark ? "dark" : "light";
+        $("appearance").innerHTML = icon(dark ? "sun" : "moon");
+        labelButton($("appearance"), dark ? "Switch to light mode" : "Switch to dark mode");
+        document.querySelector(`input[name="theme"][value="${choice}"]`).checked = true;
+        save("theme", choice);
+      }
+      theme(saved("theme", "system"));
+      $("appearance").onclick = () => theme(root.dataset.theme === "dark" ? "light" : "dark");
+      document
+        .querySelectorAll("input[name=theme]")
+        .forEach((field) => (field.onchange = () => theme(field.value)));
+      systemDark.addEventListener("change", () => {
+        if (document.querySelector("input[name=theme]:checked").value === "system") theme("system");
+      });
+      $("reduce").checked = saved("reduce", "false") === "true";
+      root.toggleAttribute("data-reduce", $("reduce").checked);
+      $("reduce").onchange = () => {
+        root.toggleAttribute("data-reduce", $("reduce").checked);
+        save("reduce", String($("reduce").checked));
+      };
+      function showMenu(open) {
+        const small = narrowScreen.matches;
+        const drawer = small && open;
+        shell.classList.toggle("menu-open", drawer);
+        $("shade").hidden = !drawer;
+        $("workspace").inert = drawer;
+        $("side").inert = small && !drawer;
+        const expanded = small ? drawer : !shell.classList.contains("compact");
+        $("menu").innerHTML = icon(small ? "menu" : "panel");
+        $("menu").setAttribute("aria-expanded", String(expanded));
+        labelButton(
+          $("menu"),
+          small ? "Open navigation" : expanded ? "Collapse navigation" : "Expand navigation",
+        );
+        if (drawer) $("closeMenu").focus();
+      }
+      function dismissMenu() {
+        showMenu(false);
+        $("menu").focus({ preventScroll: true });
+      }
+      shell.classList.toggle("compact", saved("compact", "false") === "true");
+      $("menu").onclick = () => {
+        if (!narrowScreen.matches) save("compact", String(shell.classList.toggle("compact")));
+        showMenu(true);
+      };
+      $("closeMenu").onclick = $("shade").onclick = dismissMenu;
+      narrowScreen.addEventListener("change", () => showMenu(false));
+      showMenu(false);
+      function settingsOrGuide(id) {
+        if (shell.classList.contains("menu-open")) dismissMenu();
+        $(id).showModal();
+        $(id).scrollTop = 0;
+      }
+      $("settings").onclick = () => settingsOrGuide("preferences");
+      $("help").onclick = $("demo").onclick = $("explainSla").onclick = () => settingsOrGuide("guide");
+      document.querySelectorAll("dialog").forEach((d) => {
+        d.querySelector("[data-dismiss]").onclick = () => d.close();
+        d.addEventListener("click", (e) => {
+          if (e.target !== d) return;
+          const r = d.getBoundingClientRect();
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+            d.close();
+        });
+      });
+      $("full").hidden = !document.fullscreenEnabled;
+      $("full").onclick = async () => {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else await root.requestFullscreen();
+        } catch {
+          labelButton($("full"), "Full screen is unavailable in this preview");
+          $("full").disabled = true;
+        }
+      };
+      document.addEventListener("fullscreenchange", () => {
+        const full = Boolean(document.fullscreenElement);
+        labelButton($("full"), full ? "Exit full screen" : "Enter full screen");
+        $("full").innerHTML = icon(full ? "shrink" : "expand");
+      });
+      function filterMode(mode) {
+        const dates = mode === "dates";
+        filtersPanel.hidden = !mode;
+        filtersPanel.dataset.mode = mode;
+        $("period").setAttribute("aria-expanded", String(dates));
+        $("filterToggle").setAttribute("aria-expanded", String(mode === "all"));
+        fields.forEach((field) => {
+          field.parentElement.hidden = dates && !["month", "from", "to"].includes(field.name);
+        });
+        filtersPanel.querySelector(".reset").textContent = dates ? "Reset dates" : "Reset filters";
+      }
+      function clearFilters(keys) {
+        fields
+          .filter((field) => keys.includes(field.name))
+          .forEach((field) => {
+            filters[field.name] = field.value = "";
+          });
+        renderSales();
+      }
+      filtersPanel.querySelector(".reset").onclick = () =>
+        clearFilters(
+          filtersPanel.dataset.mode === "dates" ? ["from", "to", "month"] : Object.keys(filters),
+        );
+      $("period").onclick = () => filterMode(filtersPanel.dataset.mode === "dates" ? "" : "dates");
+      $("filterToggle").onclick = () => filterMode(filtersPanel.dataset.mode === "all" ? "" : "all");
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
+        if (shell.classList.contains("menu-open")) dismissMenu();
+        else if (!filtersPanel.hidden) {
+          const trigger = filtersPanel.dataset.mode === "dates" ? "period" : "filterToggle";
+          filterMode("");
+          $(trigger).focus();
+        }
+      });
+      function captions(count) {
+        const active = fields.filter((field) => field.value);
+        $("filterCount").hidden = !active.length;
+        $("filterCount").textContent = active.length;
+        $("marketCaption").textContent = channelNames[filters.m] || marketplaces.length + " marketplaces";
+        $("warehouseCaption").textContent = filters.wh || warehouses.length + " warehouses";
+        const readDate = (isoString) => ds(new Date(isoString + "T00:00:00")).replace(" 2026", "");
+        $("dateText").textContent =
+          filters.month && !filters.from && !filters.to
+            ? filters.month.slice(0, 3) + " 2026"
+            : readDate(filters.from || "2026-01-01") +
+              " – " +
+              readDate(filters.to || "2026-12-16") +
+              " 2026";
+        const list = $("selections");
+        list.hidden = !active.length;
+        list.replaceChildren();
+        function chip(label, keys) {
+          const b = document.createElement("button");
+          b.textContent = label;
+          if (keys.length === 1) {
+            b.insertAdjacentHTML("beforeend", icon("close"));
+            b.setAttribute("aria-label", "Remove filter " + label);
+          }
+          b.onclick = () => {
+            clearFilters(keys);
+            $("filterToggle").focus({ preventScroll: true });
+          };
+          list.appendChild(b);
+        }
+        active.forEach((field) => {
+          const label = field.parentElement.firstChild.textContent;
+          const val =
+            field.type === "date"
+              ? ds(new Date(field.value + "T00:00:00"))
+              : field.selectedOptions[0].textContent;
+          chip(label + " · " + val, [field.name]);
+        });
+        if (active.length > 1) chip("Clear all", Object.keys(filters));
+        const invalid = filters.from && filters.to && filters.from > filters.to;
+        $("notice").hidden = count !== 0;
+        $("notice").textContent = count
+          ? ""
+          : invalid
+            ? "Choose a start date on or before the end date."
+            : "No orders match these filters. Try a different period or clear a filter.";
+      }
+      function changeView(key) {
+        current = key;
+        if (shell.classList.contains("menu-open")) dismissMenu();
+        filterMode("");
+        renderSales();
+        window.scrollTo(0, 0);
+        $("main").focus({ preventScroll: true });
+        animateView();
+      }
+      navigation.forEach((btn) => (btn.onclick = () => changeView(btn.dataset.view)));
+      function arrange(count) {
+        const mask = departmentViews[filters.dept];
+        function enabled(key) {
+          if (!mask || key === "overview") return true;
+          const blocks = views[key].blocks;
+          if (key === "returns") return mask[1].includes("msum") && mask[0].some((i) => i === 3 || i === 4);
+          if (key === "payouts") return mask[1].includes("pay");
+          if (key === "warehouse") return mask[1].includes("sla");
+          if (key === "marketplaces") return mask[1].includes("mk") || mask[1].includes("msum");
+          if (key === "sales") return mask[1].some((p) => ["trend", "mk", "cat", "top"].includes(p));
+          return blocks.some((key) => mask[1].includes(key));
+        }
+        if (!enabled(current)) current = "overview";
+        for (const button of navigation) {
+          button.disabled = !enabled(button.dataset.view);
+          button.title =
+            button.textContent.trim() + (button.disabled ? " · Unavailable for this department" : "");
+          if (button.dataset.view === current) button.setAttribute("aria-current", "page");
+          else button.removeAttribute("aria-current");
+        }
+        const view = views[current];
+        $("title").textContent = view.title;
+        $("where").textContent = $("nav").querySelector("[aria-current]").textContent.trim();
+        $("results").dataset.view = current;
+        const cards = [...$("k1").children];
+        cards.forEach((card, index) => (card.hidden = !!view.metrics && !view.metrics.includes(index)));
+        const visible = cards.filter((card) => !card.hidden && !card.classList.contains("hide")).length;
+        $("k1").hidden = !visible;
+        $("k1").style.setProperty("--columns", Math.min(4, visible) || 1);
+        document
+          .querySelectorAll("[data-b]")
+          .forEach((panel) => (panel.hidden = !!view.blocks && !view.blocks.includes(panel.dataset.b)));
+        document.querySelectorAll(".grid").forEach((grid) => {
+          const n = grid.querySelectorAll("[data-b]:not([hidden]):not(.hide)").length;
+          grid.hidden = !n;
+          grid.classList.toggle("single", n === 1);
+        });
+        captions(count);
+      }
+      function animateView() {
+        const results = $("results");
+        results.classList.remove("enter");
+        void results.offsetWidth;
+        results.classList.add("enter");
+        clearTimeout(animateView.timer);
+        animateView.timer = setTimeout(() => results.classList.remove("enter"), 900);
+      }
+      // Rescale the chart labels when a sidebar or viewport change narrows the panel.
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(([entry]) => {
+          const width = entry.contentRect.width;
+          if (width && monthlyChart && monthlyChart.narrow !== width < 500)
+            salesChart(monthlyChart.orderValues, monthlyChart.netValues);
+        }).observe($("trend").parentElement);
+      }
+      fields
+        .find((f) => f.name === "m")
+        .querySelectorAll("option")
+        .forEach((o) => {
+          if (channelNames[o.value]) o.textContent = channelNames[o.value];
+        });
       renderSales();
-
+      animateView();
       // Catalogue fields in order: style ID, category, brand, MRP and selling price.
       // Keep the same row order to reproduce the original demo.
       function salesCatalogue() {
