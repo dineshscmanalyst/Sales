@@ -1668,6 +1668,79 @@
         transition: none !important;
         scroll-behavior: auto !important;
       }
+      /* Executive overview */
+      #brief {
+        color: #fff;
+        background: radial-gradient(ellipse at 0 115%, #254985 0%, transparent 57%),
+          radial-gradient(ellipse at 100% 0, #12445b 0%, transparent 65%), #101f39;
+        border-radius: 19px;
+        display: grid;
+        grid-template-columns:minmax(225px, .88fr) minmax(0, 1.65fr);
+        align-items:center;
+        padding: 20px clamp(20px, 2vw, 35px);
+        gap: 24px;
+        box-shadow: 0 6px 18px #0b204413;
+        font-variant-numeric: tabular-nums;
+      }
+      #brief h2 { font-size: .74rem; text-transform: uppercase; letter-spacing: .12em; color:#c5d8f6; margin:0 }
+      #netHero {display:block; font-weight:680;font-size:clamp(2rem,3vw,3.35rem); letter-spacing:-.045em;line-height:1.2;margin:9px 0}
+      #netBase {font-size:.84rem;color:#e0ebff;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+      #netBase b {border-radius:7px;padding:3px 7px;background:#ffffff18}
+      #netBase .up {background:#10544f;color:#95ffe4}
+      #netBase .down {background:#632d48;color:#ffd5dd}
+      #netCount {margin-top:12px;color:#cfdef7;font-size:.86rem}
+      .mix {display:grid;grid-template-columns:132px 1fr;align-items:center;gap:clamp(20px,2.4vw,44px);border-left:1px solid #ffffff25;padding-left:clamp(20px,2.5vw,50px)}
+      #mixRing {display:grid;place-items:center;position:relative;text-align:center;}
+      #mixRing svg {width:100%;transform:rotate(-90deg);overflow:visible}
+      #mixRing circle {animation:arc .85s var(--ease) backwards;transition:opacity .2s,stroke-width .2s}
+      @keyframes arc {from{stroke-dasharray:0 100}}
+      #mixRing span {position:absolute;display:grid;width:74%;font-size:.73rem;color:#d3e3fb;line-height:1.22}
+      #mixRing strong {font-size:1.27rem;color:white;margin-bottom:3px}
+      #mixList {margin:6px -6px 0}
+      #mixList button {padding:4px 6px;display:grid;width:100%;grid-template-columns:9px 1fr auto 54px;gap:9px;text-align:left;align-items:center;border-radius:6px;font-size:.84rem}
+      #mixList button:hover,#mixList button:focus-visible {background:#ffffff1c}
+      #mixList i {width:9px;height:9px;border-radius:50%}
+      #mixList b {font-weight:600}
+      #mixList small {font-size:.8rem;text-align:right;color:#caddf6}
+      .mixTitle {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+      .mixTitle span {font-size:.73rem;color:#caddf6}
+      .summaryLine {font-size:.86rem;color:var(--text);display:flex;align-items:center;gap:7px;line-height:1.5;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+      .summaryLine b {color:var(--ink)}
+      button.summaryLine {text-align:left;justify-content:space-between;width:100%;color:var(--primary)}
+      button.summaryLine:hover {text-decoration:underline}
+      #top tr {counter-increment:rank}
+      #top tbody {counter-reset:rank}
+      #top tbody td:first-child::before {content:counter(rank);display:inline-grid;place-items:center;width:21px;height:21px;border-radius:6px;margin-right:9px;background:var(--bar);font-size:.76rem}
+      #top tbody tr:first-child td:first-child::before {background:var(--primary);color:var(--paper)}
+      #msum td:nth-child(6), #top td:last-child {font-weight:650;color:var(--mint)}
+      #msum td:first-child,#msum th:first-child {position:sticky;left:0;background:var(--paper);box-shadow:1px 0 var(--line)}
+      #msum th:first-child {background:var(--subtle)}
+      .topbar {box-shadow:0 3px 18px #0a204405}
+      #results.briefing .primary {order:-1}
+      #results.briefing #brief {order:-2}
+      #results.briefing {grid-auto-flow:row}
+      @media(min-width:1001px) {
+        :fullscreen #side,:fullscreen #menu {display:none}
+        :fullscreen .workspace {margin-left:0}
+        :fullscreen .crumb > span {font-weight:700;color:var(--ink)}
+      }
+      @media(max-width:1120px) {
+        .mix {grid-template-columns:106px 1fr;gap:16px;padding-left:16px}
+        #brief {gap:16px;grid-template-columns: minmax(210px,.8fr) 1.6fr}
+        #mixRing strong {font-size:1.02rem}
+      }
+      @media(max-width:740px){
+        #brief {grid-template-columns:1fr;gap:17px}
+        .mix {border-left:0;border-top:1px solid #ffffff26;padding:16px 0 0;grid-template-columns:minmax(96px,24%) 1fr}
+        #netCount {margin-top:8px}
+      }
+      @media(max-width:500px){
+        .mix {display:block}
+        #mixRing {display:none}
+        #mixList button {min-height:36px;font-size:.82rem;gap:6px}
+        .mixTitle span {display:none}
+        #brief {padding:18px}
+      }
     </style>
   </head>
   <body>
@@ -1954,6 +2027,21 @@
               <div id="comparison" role="status" aria-live="polite"></div>
             </section>
             <div id="results">
+              <section id="brief" hidden aria-label="Executive overview">
+                <div>
+                  <h2>Net sales</h2>
+                  <strong id="netHero"></strong>
+                  <div id="netBase"></div>
+                  <div id="netCount"></div>
+                </div>
+                <div class="mix">
+                  <div id="mixRing" aria-hidden="true"></div>
+                  <div>
+                    <div class="mixTitle"><h2>Sales mix</h2><span id="mixHint"></span></div>
+                    <div id="mixList"></div>
+                  </div>
+                </div>
+              </section>
               <section id="k1" class="kpis" aria-label="Key metrics"></section>
               <div class="grid primary">
                 <section class="card" data-b="trend">
@@ -1973,6 +2061,7 @@
                       aria-label="Order value and net sales in rupees"
                     ></svg>
                   </div>
+                  <div class="summaryLine" id="peak"></div>
                 </section>
                 <section class="card" data-b="sla">
                   <div class="chart-head">
@@ -1991,6 +2080,7 @@
                     <svg class="icon" aria-hidden="true"><use href="#ico-clock" /></svg
                     ><span>Shipped more than 24 hours after receipt.</span>
                   </div>
+                  <button id="lateLink" class="summaryLine" hidden></button>
                 </section>
               </div>
               <div class="grid">
@@ -2052,7 +2142,7 @@
         </p>
         <h3>Reading the figures</h3>
         <p>
-          Select a card for exact totals. Comparisons use the same filters over the immediately preceding
+          Net sales include delivered orders only. Select a marketplace in Sales mix or the warehouse below the SLA chart to filter the dashboard. Remove the filter chip to return. Select a card for exact totals. Comparisons use the same filters over the immediately preceding
           period of equal length. The date shortcuts end on the final demo day, 16 December 2026. All dates
           shows the complete demo without a previous period. Months through December 2050 are selectable.
         </p>
@@ -2919,6 +3009,92 @@
         if (card) openMetric(Number(card.dataset.index));
       });
 
+      const channelColors = {
+        MYNTRAPPMP:"#72acff", NYKAA_COM:"#ff96c0", NYKAA_FASHION:"#bb9cff",
+        AJIO_OMNI:"#48dfc6", TATACLIQ:"#ffcc7a"
+      };
+      function selectDimension(name,value) {
+        const control = fields.find(field=>field.name === name);
+        control.value = value;
+        filterMode("");
+        control.dispatchEvent(new Event("change"));
+        $("main").focus({preventScroll:true});
+        window.scrollTo(0,0);
+      }
+      function updateBrief(delivered,before,locations,count) {
+        const {range,series,now} = snapshot;
+        const show = current==="overview" && !departmentViews[filters.dept] && !!count;
+        $("brief").hidden = !show;
+        $("results").classList.toggle("briefing",show);
+        const late = locations.filter(w=>w.k).sort((a,b)=>b.k-a.k)[0];
+        const slaLink = $("lateLink");
+        slaLink.hidden = !late || !!filters.wh;
+        if (!slaLink.hidden) {
+          slaLink.innerHTML = '<span><b>'+late.n+'</b> · Review '+integer.format(late.k)+' of '+integer.format(now.late)+' late shipments</span>'+icon("right");
+          slaLink.onclick = ()=>selectDimension("wh",late.n);
+        }
+        const peak = Math.max(0,...series.netValues);
+        const peakIndex = series.netValues.indexOf(peak);
+        $("peak").hidden = !peak;
+        if (peak) {
+          const label = series.labels[peakIndex];
+          $("peak").innerHTML = '<span>Peak net sales · <b>'+label+'</b> &nbsp; '+rupees.format(peak)+'</span>';
+        }
+        if (!show) return;
+        const previous = sum(before.filter(o=>o.st==="Delivered"),o=>o.v);
+        const net = delivered.v;
+        $("netHero").textContent = rupees.format(net);
+        $("netCount").textContent = integer.format(delivered.n)+" delivered of "+integer.format(count)+" orders";
+        const base = $("netBase");
+        if (!range.covered) base.textContent="No complete previous period";
+        else {
+          const pct = previous ? (net-previous)*100/previous : 0;
+          const magnitude = Math.abs(pct);
+          const delta = previous===net ? "No change" : !previous ? "From zero" :
+            (pct>0?"↑ ":"↓ ")+(magnitude<.1?"&lt;0.1":magnitude.toFixed(1))+"%";
+          base.innerHTML='<b class="'+(net>previous?"up":net<previous?"down":"")+'">'+delta+'</b> vs '+rupees.format(previous);
+        }
+        const groups = groupTotals(delivered.b,o=>o.m,o=>o.v).filter(g=>g.val>0);
+        const ring=$("mixRing"), list=$("mixList");
+        $("mixHint").textContent=filters.m?"Select to clear":"Select to filter";
+        list.replaceChildren();
+        ring.replaceChildren();
+        if (!groups.length) {
+          list.textContent="No delivered sales in this selection.";
+          $("mixHint").textContent="";
+          return;
+        }
+        const center=document.createElement("span");
+        let offset=0;
+        const arcs=groups.map(({n,val})=>{
+          const part=100*val/net;
+          const length=groups.length===1 ? 100 : part-Math.min(.65,part*.1);
+          const arc=`<circle cx="60" cy="60" r="52" pathLength="100" fill="none" stroke="${channelColors[n]}" stroke-width="11" stroke-dasharray="${length} 100" stroke-dashoffset="${-offset}"/>`;
+          offset+=part;
+          return arc;
+        });
+        ring.innerHTML='<svg viewBox="0 0 120 120">'+arcs.join("")+'</svg>';
+        ring.append(center);
+        function highlight(i) {
+          const group=groups[Math.max(i,0)];
+          center.innerHTML="<strong>"+(group.val*100/net).toFixed(1)+"%</strong>"+channelNames[group.n];
+          ring.querySelectorAll("circle").forEach((c,j)=>{
+            c.style.opacity=i<0 || i===j ? "1" : ".32";
+            c.style.strokeWidth=i===j?"14":"11";
+          });
+        }
+        highlight(-1);
+        groups.forEach(({n,val},i)=>{
+          const button=document.createElement("button");
+          const name=channelNames[n];
+          button.innerHTML=`<i style="background:${channelColors[n]}"></i><span>${name}</span><b>${rupees.format(val)}</b><small>${(100*val/net).toFixed(1)}%</small>`;
+          button.setAttribute("aria-label",(filters.m?"Clear filter for ":"Filter by ")+name+", "+rupees.format(val)+", "+(100*val/net).toFixed(1)+"% of net sales");
+          button.onpointerenter=button.onfocus=()=>highlight(i);
+          button.onpointerleave=button.onblur=()=>highlight(-1);
+          button.onclick=()=>selectDimension("m",filters.m?"":n);
+          list.append(button);
+        });
+      }
       function renderSales() {
         closeTip();
         const range = selection();
@@ -3034,6 +3210,7 @@
           .querySelectorAll("#p1 [data-b]")
           .forEach((e) => e.classList.toggle("hide", !!v && !v[1].includes(e.dataset.b)));
         arrange(a.length);
+        updateBrief(ns,before,sl,a.length);
         countMetrics();
       }
 
@@ -3155,6 +3332,7 @@
       };
       document.addEventListener("fullscreenchange", () => {
         const full = Boolean(document.fullscreenElement);
+        document.querySelector(".crumb > span").textContent = full ? "toniQ · Control Tower" : "Control Tower";
         labelButton($("full"), full ? "Exit full screen" : "Enter full screen");
         $("full").innerHTML = icon(full ? "shrink" : "expand");
       });
