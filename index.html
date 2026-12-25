@@ -1771,20 +1771,17 @@
       .brandSet {display:flex;align-items:center;justify-content:space-around;width:max(492px, 100cqw);height:35px}
       .brandSet img {height:32px;max-width:20%;object-fit:contain}
       @keyframes brandLoop {to{transform:translateX(-50%)}}
-      #brandPause {position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;color:#593553;font-size:11px}
-      #brandPause:hover {background:#f8edf5}
-      #brandShow.paused :is(#brandName,.brandBelt) {animation-play-state:paused}
       @container masthead (max-width: 940px) {
         #brandShow {order:3;flex:0 0 100%;width:100%;max-width:100%;box-sizing:border-box}
       }
       @container masthead (max-width: 700px) {
         #brandShow {order:0;flex:none}
       }
-      html[data-reduce] #brandPause,html[data-reduce] .brandSet[aria-hidden] {display:none}
+      html[data-reduce] .brandSet[aria-hidden] {display:none}
       html[data-reduce] :is(.brandBelt,.brandSet) {width:100%}
       html[data-reduce] .brandWindow {mask-image:none}
       @media(prefers-reduced-motion:reduce) {
-        #brandPause,.brandSet[aria-hidden] {display:none}
+        .brandSet[aria-hidden] {display:none}
         .brandBelt,.brandSet {width:100%}
         .brandWindow {mask-image:none}
       }
@@ -2048,9 +2045,9 @@
                   >
                 </div>
               </div>
-              <div id="brandShow" role="group" aria-label="toniQ Retail Brands">
+              <div id="brandShow" role="group" aria-label="TONIQ RETAIL BRANDS">
                 <img id="brandT" alt="" />
-                <div id="brandName">toniQ RETAIL BRANDS</div>
+                <div id="brandName">TONIQ RETAIL BRANDS</div>
                 <div class="brandWindow">
                   <div class="brandBelt">
                     <div class="brandSet">
@@ -2062,7 +2059,6 @@
                     </div>
                   </div>
                 </div>
-                <button type="button" id="brandPause" aria-label="Pause brand animation" title="Pause brand animation">❚❚</button>
               </div>
               <div class="tools">
                 <button id="period" aria-expanded="false" aria-controls="f1">
@@ -2278,12 +2274,6 @@
       const copyLogos = logos.cloneNode(true);
       copyLogos.setAttribute("aria-hidden", "true");
       logos.after(copyLogos);
-      document.getElementById("brandPause").onclick = function () {
-        const paused = showcase.classList.toggle("paused");
-        this.textContent = paused ? "▶" : "❚❚";
-        this.title = paused ? "Resume brand animation" : "Pause brand animation";
-        this.setAttribute("aria-label", this.title);
-      };
       const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
       const marketplaces = ["NYKAA_FASHION", "MYNTRAPPMP", "AJIO_OMNI", "NYKAA_COM", "TATACLIQ"];
       const commissions = {
